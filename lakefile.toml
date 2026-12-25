@@ -1,0 +1,35 @@
+name = "KempeReachabilityClawFree"
+version = "0.1.0"
+defaultTargets = ["KempeClawFree", "KempeClawFreeProofs", "KempeComplexity"]
+# Lake 4.37 warns, for every job, about each import of Mathlib (a module-system package) from a
+# file without a `module` header; the repeated warnings fill the build log and the .trace files.
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "6c6283871400c91afb3a6009c52bbd68f745e8eb"
+
+[[lean_lib]]
+name = "KempeClawFree"
+
+[[lean_lib]]
+name = "KempeClawFreeProofs"
+
+[[lean_lib]]
+name = "KempeComplexity"
+
+[[lean_lib]]
+name = "Meta"
+globs = ["Meta.+"]
+
+[[lean_lib]]
+name = "Challenge"

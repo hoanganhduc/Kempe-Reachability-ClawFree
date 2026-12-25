@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Kempe Reachability with k ≥ 3 Colors Is PSPACE-Complete on Claw-Free Graphs"
+  description: >-
+    Lean formalization of 44 of the 46 numbered statements of the paper. The main theorem is: for every
+    fixed k ≥ 3, Kempe Reachability with k colors is PSPACE-complete on line graphs of connected simple
+    k-regular graphs and on connected (2k-2)-regular claw-free graphs, and deciding whether two proper
+    k-edge-colorings are connected by edge-Kempe changes is PSPACE-complete on connected simple k-regular
+    graphs.
+  authors: ["Duc A. Hoang"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "Kempe Reachability with k ≥ 3 Colors Is PSPACE-Complete on Claw-Free Graphs"
+    authors: ["Duc A. Hoang"]
+    id: "arXiv:2610.31263"
+    type: "article"
+    location: "paper/paper.tex, version 2 of the paper, and paper/paper.pdf, compiled from it"
+    relationship: "formalizes"
+    license: "CC-BY-SA-4.0"
+
+# NOTICE.md lists the files and passages taken from these projects.
+related_formalizations:
+  - id: "https://github.com/cslib-community/cslib-frontier/tree/6c6283871400c91afb3a6009c52bbd68f745e8eb"
+    relationship: "builds-on"
+    note: >-
+      Lake dependency. It supplies polynomial time and space, promise problems, Savitch's theorem for
+      space-bounded reachability, the PSPACE-hardness of TQBF, and its reduction to AND/OR constraint logic.
+  - id: "https://github.com/leanprover/cslib/tree/563b555c8d96cd552e9943adf7bf560801c12603"
+    relationship: "builds-on"
+    note: >-
+      Lake dependency. It supplies multi-tape Turing machines, their time and space, and the encodings of
+      pairs and lists.
+
+classification:
+  arxiv: ["cs.DS"]
+  msc2020: ["68Q17", "05C15", "68R10"]
+
+status:
+  scope: >-
+    44 of the 46 numbered statements, among them Theorem 1.1, without hypotheses from published work.
+    Proposition 2.6 and Corollary 2.9 are not formalized, and neither are the running times in
+    Propositions 2.8 and 5.7 and Corollary 5.8. README.md, Section 3, describes the published results that
+    the paper uses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "KempeComplexity.mainStatement"
+      file: "KempeComplexity/Theorem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+  notes: "The Lean formalization was written mainly with Claude Code using the model Claude Opus 5.5."
+
+fidelity:
+  divergences: >-
+    "PSPACE-complete even on a class" is read in promise form. Membership in PSPACE is proved for the whole
+    problem, not for its restriction to the class. Time and space are those of the multi-tape Turing
+    machines of cslib, with every number of an instance in unary. The hardness of nondeterministic
+    constraint logic comes from the Lean proof in cslib-frontier instead of the published proof of Hearn
+    and Demaine. README.md, Section 4, and CORRESPONDENCE.md record the representation choices.
+
+review:
+  status: "agent-reviewed"
+
+alignment:
+  entrypoint: "KempeComplexity/Theorem.lean"
+  index: "CORRESPONDENCE.md"
