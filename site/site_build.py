@@ -408,9 +408,10 @@ def write_site(out: Path, *, positions: dict, pdf: Path, infos: dict, code: dict
     put("assets/site.css", (ASSETS / "site.css").read_text(encoding="utf-8"))
     put("assets/code.css", "/* Colours of Shiki's github-light theme (MIT), moved out of the markup. */\n" + code_css + "\n")
     put("assets/lean-view.mjs", (ASSETS / "lean-view.mjs").read_text(encoding="utf-8"))
+    # Both the viewer and its worker need the polyfill for Map.prototype.getOrInsertComputed.
     for name in ("pdf.min.mjs", "pdf.worker.min.mjs"):
         (out / "assets" / "pdfjs").mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(pdfjs / "build" / name, out / "assets" / "pdfjs" / name)
+        shutil.copyfile(pdfjs / "legacy" / "build" / name, out / "assets" / "pdfjs" / name)
         written.append(f"assets/pdfjs/{name}")
     shutil.copyfile(pdfjs / "LICENSE", out / "assets" / "pdfjs" / "LICENSE")
     written.append("assets/pdfjs/LICENSE")
