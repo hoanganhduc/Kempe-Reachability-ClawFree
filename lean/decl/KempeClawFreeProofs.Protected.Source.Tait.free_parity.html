@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Source.Tait.free_parity · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Source.Tait.free_parity</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.Source.TaitPairing</code></p>
+<p>Proves Lemma 2.11 (<code>lem:free-parity</code>) of the paper.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves Lemma 2.11 (`lem:free-parity`) of the paper.</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> free_parity</span><span class="sh3"> (hloop : X.Loopless) (ζ : Colour) :</span></span>
+<span class="line"><span class="sh3">    Even (Nat.card {p : Port X // portColour X p = ζ}) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  classical</span></span>
+<span class="line"><span class="sh1">  let</span><span class="sh3"> A := {p : X.E × Bool // incColour X p = ζ}</span></span>
+<span class="line"><span class="sh1">  let</span><span class="sh3"> B := {p : X.V × Slot // colourAt X p.</span><span class="sh4">1</span><span class="sh3"> p.</span><span class="sh4">2</span><span class="sh3"> = ζ}</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> eAB : A ≃ B := X.incidence.subtypeEquiv (</span><span class="sh1">fun</span><span class="sh3"> _ => Iff.rfl)</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> eBV : B ≃ X.V :=</span></span>
+<span class="line"><span class="sh3">    { toFun := </span><span class="sh1">fun</span><span class="sh3"> p => p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh3">      invFun := </span><span class="sh1">fun</span><span class="sh3"> v => ⟨(v, (colourEquiv X hloop v).symm ζ),</span></span>
+<span class="line"><span class="sh3">        (colourEquiv X hloop v).apply_symm_apply ζ⟩</span></span>
+<span class="line"><span class="sh3">      left_inv := </span><span class="sh1">fun</span><span class="sh3"> p => Subtype.ext (Prod.ext rfl</span></span>
+<span class="line"><span class="sh3">        ((colourEquiv X hloop p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">).symm_apply_eq.mpr p.</span><span class="sh4">2</span><span class="sh3">.symm))</span></span>
+<span class="line"><span class="sh3">      right_inv := </span><span class="sh1">fun</span><span class="sh3"> _ => rfl }</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hA : Nat.card A = Nat.card X.V := Nat.card_congr (eAB.trans eBV)</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hsplit : Nat.card A = Nat.card {p : A // ¬Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">} +</span></span>
+<span class="line"><span class="sh3">      Nat.card {p : A // Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">} := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [← Nat.card_sum]</span></span>
+<span class="line"><span class="sh3">    simpa only [not_not] </span><span class="sh1">using</span><span class="sh3"> Nat.card_congr (Equiv.sumCompl (</span><span class="sh1">fun</span><span class="sh3"> p : A => ¬Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">)).symm</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hmatched : Even (Nat.card {p : A // ¬Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">}) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    refine KempeClawFreeProofs.Source.Tait.even_card_of_involution</span></span>
+<span class="line"><span class="sh3">      (</span><span class="sh1">fun</span><span class="sh3"> p => ⟨⟨(p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">, !p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">),</span></span>
+<span class="line"><span class="sh3">        (incColour_flip X p.</span><span class="sh4">2</span><span class="sh3"> p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">).trans p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">⟩, p.</span><span class="sh4">2</span><span class="sh3">⟩) ?_ ?_</span></span>
+<span class="line"><span class="sh3">    · intro p</span></span>
+<span class="line"><span class="sh3">      apply Subtype.ext</span></span>
+<span class="line"><span class="sh3">      apply Subtype.ext</span></span>
+<span class="line"><span class="sh3">      exact Prod.ext rfl (Bool.not_not _)</span></span>
+<span class="line"><span class="sh3">    · intro p h</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hb := congrArg (</span><span class="sh1">fun</span><span class="sh3"> r : {p : A // ¬Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">} => r.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">) h</span></span>
+<span class="line"><span class="sh3">      exact Bool.not_ne_self _ hb</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hmismatch : Even (Nat.card {p : A // Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">}) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> heven := even_card_vertex X</span></span>
+<span class="line"><span class="sh3">    rw [← hA, hsplit, Nat.even_add] at heven</span></span>
+<span class="line"><span class="sh3">    exact heven.mp hmatched</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> e : {p : Port X // portColour X p = ζ} ≃ {p : A // Mismatch X p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">} :=</span></span>
+<span class="line"><span class="sh3">    { toFun := </span><span class="sh1">fun</span><span class="sh3"> p => ⟨⟨(p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">, !p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">), p.</span><span class="sh4">2</span><span class="sh3">⟩, p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">⟩</span></span>
+<span class="line"><span class="sh3">      invFun := </span><span class="sh1">fun</span><span class="sh3"> p => ⟨(⟨p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">, p.</span><span class="sh4">2</span><span class="sh3">⟩, !p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">), </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">        change incColour X (p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">, !!p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">) = ζ</span></span>
+<span class="line"><span class="sh3">        simpa </span><span class="sh1">using</span><span class="sh3"> p.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">2</span><span class="sh3">⟩</span></span>
+<span class="line"><span class="sh3">      left_inv := </span><span class="sh1">fun</span><span class="sh3"> p => Subtype.ext (Prod.ext (Subtype.ext rfl) (Bool.not_not _))</span></span>
+<span class="line"><span class="sh3">      right_inv := </span><span class="sh1">fun</span><span class="sh3"> p => Subtype.ext (Subtype.ext (Prod.ext rfl (Bool.not_not _))) }</span></span>
+<span class="line"><span class="sh3">  rw [Nat.card_congr e]</span></span>
+<span class="line"><span class="sh3">  exact hmismatch</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/Source/TaitPairing.lean#L55-L99">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m47">Passage 47</a>, page 15 (paper.tex, lines 1172–1176)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

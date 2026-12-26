@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Definition 4.11 · Kempe Reachability with k ≥ 3 Colors Is PSPACE-Complete on Claw-Free Graphs</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="badges"><span class="badge">Definition</span> <span class="badge lean">Lean</span></p>
+<h1>Definition 4.11</h1>
+<p class="facts">Section 4, Simulation of Legal Reversals · page 33</p>
+<div class="statement"><p>Inserting a <em>digon</em> [21] into an edge of a multigraph replaces the edge by a path of length three through two new vertices and adds a second edge joining the two new vertices. The two edges that join the two new vertices are the parallel edges of the digon, and we fix one of them as its <em>first parallel edge</em>.</p>
+</div>
+<p class="actions"><a href="../../../lean/index.html#m133">As printed, with its Lean card</a> · <a href="../../../paper.pdf#page=33">PDF page 33</a></p>
+<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 2371–2374 at commit <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/paper/paper.tex#L2371-L2374">2c110711da01</a>. sha256 of these lines: <code>7b205afa42925b0c95540ff68aadadbfe2c37aa8f9cfd04980f8db6b27df144d</code></p><pre><code>\begin{definition}\label{def:digon}
+Inserting a \emph{digon}~\cite{MazakRajnikSkoviera2022} into an edge of a multigraph replaces the edge by a path of length three through two new vertices and adds a second edge joining the two new vertices.
+The two edges that join the two new vertices are the parallel edges of the digon, and we fix one of them as its \emph{first parallel edge}.
+\end{definition}</code></pre></details>
+<h2>Lean</h2>
+<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/KempeClawFree.DigonSeries.Adding.SeriesExpansion.html">KempeClawFree.DigonSeries.Adding.SeriesExpansion</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul></li><li class="lean-card"><a class="card-name" href="../../../lean/decl/KempeClawFree.DigonSeries.Adding.SeriesWitness.html">KempeClawFree.DigonSeries.Adding.SeriesWitness</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul></li></ul>
+<h2>Proof</h2>
+<p class="note">No proof environment follows this statement in the paper.</p>
+<h2>References</h2>
+<p class="note">The statement and proof contain no <code>\ref</code> command.</p>
+</main>
+<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

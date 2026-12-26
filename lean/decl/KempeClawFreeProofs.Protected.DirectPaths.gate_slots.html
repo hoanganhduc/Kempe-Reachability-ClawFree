@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.DirectPaths.gate_slots · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.DirectPaths.gate_slots</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.DirectPaths</code></p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh1">theorem</span><span class="sh2"> gate_slots</span><span class="sh3"> (r : Transition) (rev : Bool) (j : Slot) (b : Bool) :</span></span>
+<span class="line"><span class="sh3">    slot (le_refl </span><span class="sh4">3</span><span class="sh3">) r.kind j b ∈</span></span>
+<span class="line"><span class="sh3">      difference (sigma (le_refl </span><span class="sh4">3</span><span class="sh3">) r.kind (r.source rev)) (sigma (le_refl </span><span class="sh4">3</span><span class="sh3">) r.kind (r.target rev)) ↔</span></span>
+<span class="line"><span class="sh3">        j = r.slot ∧ b = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rw [← cSlot_apply]</span></span>
+<span class="line"><span class="sh3">  change (sigma (le_refl </span><span class="sh4">3</span><span class="sh3">) r.kind (r.source rev) ((cGateIso r.kind).edgeEquiv (cSlot r.kind j b)) ≠</span></span>
+<span class="line"><span class="sh3">    sigma (le_refl </span><span class="sh4">3</span><span class="sh3">) r.kind (r.target rev) ((cGateIso r.kind).edgeEquiv (cSlot r.kind j b))) ↔ _</span></span>
+<span class="line"><span class="sh3">  rw [cSigma_apply, cSigma_apply, (checked r rev).support]</span></span>
+<span class="line"><span class="sh3">  exact (checked r rev).slots j b</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/DirectPaths.lean#L76-L84">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m120">Passage 120</a>, page 31 (paper.tex, lines 2239–2248)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFree.ProtectedNetworks.Protected.Network.Input.netPairs · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>KempeClawFree.ProtectedNetworks.Protected.Network.Input.netPairs</code></h1>
+<p class="facts">Module <code>KempeClawFree.ProtectedNetworks</code></p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh1">noncomputable</span><span class="sh1"> def</span><span class="sh2"> netPairs</span><span class="sh3"> : PairData (I.comp hk) (I.PairIdx k) </span><span class="sh1">where</span></span>
+<span class="line"><span class="sh3">  d := I.netDrop hk</span></span>
+<span class="line"><span class="sh3">  r := I.netName hk</span></span>
+<span class="line"><span class="sh3">  d_isDangling := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rintro ⟨f, ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩⟩</span></span>
+<span class="line"><span class="sh3">    · exact isDangling_input hk b</span></span>
+<span class="line"><span class="sh3">    · cases e</span></span>
+<span class="line"><span class="sh3">      · exact isDangling_input hk b</span></span>
+<span class="line"><span class="sh3">      · exact isDangling_output hk b</span></span>
+<span class="line"><span class="sh3">    · exact isDangling_residual hk m</span></span>
+<span class="line"><span class="sh3">  r_isDangling := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rintro ⟨f, ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩⟩</span></span>
+<span class="line"><span class="sh3">    · exact isDangling_output hk b</span></span>
+<span class="line"><span class="sh3">    · exact isDangling_slot hk _ _ b</span></span>
+<span class="line"><span class="sh3">    · exact isDangling_pendant _ m</span></span>
+<span class="line"><span class="sh3">  fst_ne := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rintro ⟨f, ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩⟩</span></span>
+<span class="line"><span class="sh3">    · intro h</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> := congrArg Fin.val (I.wire_snd h)</span></span>
+<span class="line"><span class="sh3">      simp at this</span></span>
+<span class="line"><span class="sh3">    · exact Sum.inr_ne_inl</span></span>
+<span class="line"><span class="sh3">    · exact Sum.inr_ne_inl</span></span>
+<span class="line"><span class="sh3">  d_injective := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rintro ⟨f, p⟩ ⟨f', p'⟩ h</span></span>
+<span class="line"><span class="sh3">    rcases p </span><span class="sh1">with</span><span class="sh3"> ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩ &#x3C;;> rcases p' </span><span class="sh1">with</span><span class="sh3"> ⟨i', b'⟩ | ⟨e', b'⟩ | ⟨e', m'⟩ &#x3C;;></span></span>
+<span class="line"><span class="sh3">      obtain ⟨rfl, hi, hx⟩ := I.wireEdge_inj hk h</span></span>
+<span class="line"><span class="sh3">    · obtain rfl : i = i' := Fin.ext (</span><span class="sh1">by</span><span class="sh3"> simpa </span><span class="sh1">using</span><span class="sh3"> hi)</span></span>
+<span class="line"><span class="sh3">      rw [input_injective hk hx]</span></span>
+<span class="line"><span class="sh3">    · cases e'</span></span>
+<span class="line"><span class="sh3">      · simp [endNeg] at hi</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx (input_ne_output hk b b')</span></span>
+<span class="line"><span class="sh3">    · exact absurd hx (input_ne_residual hk b m')</span></span>
+<span class="line"><span class="sh3">    · cases e</span></span>
+<span class="line"><span class="sh3">      · simp [endNeg] at hi</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx.symm (input_ne_output hk b' b)</span></span>
+<span class="line"><span class="sh3">    · cases e &#x3C;;> cases e'</span></span>
+<span class="line"><span class="sh3">      · rw [input_injective hk hx]</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx (input_ne_output hk b b')</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx.symm (input_ne_output hk b' b)</span></span>
+<span class="line"><span class="sh3">      · rw [output_injective hk hx]</span></span>
+<span class="line"><span class="sh3">    · cases e</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx (input_ne_residual hk b m')</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx (output_ne_residual hk b m')</span></span>
+<span class="line"><span class="sh3">    · exact absurd hx.symm (input_ne_residual hk b' m)</span></span>
+<span class="line"><span class="sh3">    · cases e'</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx.symm (input_ne_residual hk b' m)</span></span>
+<span class="line"><span class="sh3">      · exact absurd hx.symm (output_ne_residual hk b' m)</span></span>
+<span class="line"><span class="sh3">    · cases e &#x3C;;> cases e'</span></span>
+<span class="line"><span class="sh3">      · rw [residual_injective hk hx]</span></span>
+<span class="line"><span class="sh3">      · </span><span class="sh1">have</span><span class="sh3"> h5 := I.two_le_wireLength f</span></span>
+<span class="line"><span class="sh3">        simp [endNeg] at hi</span></span>
+<span class="line"><span class="sh3">        omega</span></span>
+<span class="line"><span class="sh3">      · </span><span class="sh1">have</span><span class="sh3"> h5 := I.two_le_wireLength f</span></span>
+<span class="line"><span class="sh3">        simp [endNeg] at hi</span></span>
+<span class="line"><span class="sh3">        omega</span></span>
+<span class="line"><span class="sh3">      · rw [residual_injective hk hx]</span></span>
+<span class="line"><span class="sh3">  r_injective := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rintro ⟨f, p⟩ ⟨f', p'⟩ h</span></span>
+<span class="line"><span class="sh3">    rcases p </span><span class="sh1">with</span><span class="sh3"> ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩ &#x3C;;> rcases p' </span><span class="sh1">with</span><span class="sh3"> ⟨i', b'⟩ | ⟨e', b'⟩ | ⟨e', m'⟩</span></span>
+<span class="line"><span class="sh3">    · obtain ⟨rfl, hi, hx⟩ := I.wireEdge_inj hk h</span></span>
+<span class="line"><span class="sh3">      obtain rfl : i = i' := Fin.ext hi</span></span>
+<span class="line"><span class="sh3">      rw [output_injective hk hx]</span></span>
+<span class="line"><span class="sh3">    · exact (Sum.inr_ne_inl (congrArg Sigma.fst h)).elim</span></span>
+<span class="line"><span class="sh3">    · exact (Sum.inr_ne_inl (congrArg Sigma.fst h)).elim</span></span>
+<span class="line"><span class="sh3">    · exact (Sum.inl_ne_inr (congrArg Sigma.fst h)).elim</span></span>
+<span class="line"><span class="sh3">    · obtain ⟨hz, h2⟩ := I.gateEdge_inj hk h</span></span>
+<span class="line"><span class="sh3">      obtain ⟨hs, rfl⟩ := I.slot_heq_inj hk hz h2</span></span>
+<span class="line"><span class="sh3">      obtain ⟨rfl, rfl⟩ := I.end_inj hz hs</span></span>
+<span class="line"><span class="sh3">      rfl</span></span>
+<span class="line"><span class="sh3">    · exact absurd (Sum.inl.inj (congrArg Sigma.fst h)) Sum.inl_ne_inr</span></span>
+<span class="line"><span class="sh3">    · exact (Sum.inl_ne_inr (congrArg Sigma.fst h)).elim</span></span>
+<span class="line"><span class="sh3">    · exact absurd (Sum.inl.inj (congrArg Sigma.fst h)) Sum.inr_ne_inl</span></span>
+<span class="line"><span class="sh3">    · obtain ⟨hz, hy⟩ := I.triEdge_inj hk h</span></span>
+<span class="line"><span class="sh3">      obtain ⟨hs, rfl⟩ := pendant_inj hy</span></span>
+<span class="line"><span class="sh3">      obtain ⟨rfl, rfl⟩ := I.end_inj hz hs</span></span>
+<span class="line"><span class="sh3">      rfl</span></span>
+<span class="line"><span class="sh3">  d_ne_r := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rintro ⟨f, p⟩ ⟨f', p'⟩ h</span></span>
+<span class="line"><span class="sh3">    rcases p' </span><span class="sh1">with</span><span class="sh3"> ⟨i', b'⟩ | ⟨e', b'⟩ | ⟨e', m'⟩</span></span>
+<span class="line"><span class="sh3">    · rcases p </span><span class="sh1">with</span><span class="sh3"> ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩ &#x3C;;> obtain ⟨rfl, hi, hx⟩ := I.wireEdge_inj hk h</span></span>
+<span class="line"><span class="sh3">      · exact input_ne_output hk b b' hx</span></span>
+<span class="line"><span class="sh3">      · cases e</span></span>
+<span class="line"><span class="sh3">        · exact input_ne_output hk b b' hx</span></span>
+<span class="line"><span class="sh3">        · </span><span class="sh1">have</span><span class="sh3"> h5 := I.two_le_wireLength f</span></span>
+<span class="line"><span class="sh1">          have</span><span class="sh3"> hi' := i'.</span><span class="sh4">2</span></span>
+<span class="line"><span class="sh3">          simp [endNeg] at hi</span></span>
+<span class="line"><span class="sh3">          omega</span></span>
+<span class="line"><span class="sh3">      · exact output_ne_residual hk b' m hx.symm</span></span>
+<span class="line"><span class="sh3">    · rcases p </span><span class="sh1">with</span><span class="sh3"> ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩ &#x3C;;> exact Sum.inr_ne_inl (congrArg Sigma.fst h)</span></span>
+<span class="line"><span class="sh3">    · rcases p </span><span class="sh1">with</span><span class="sh3"> ⟨i, b⟩ | ⟨e, b⟩ | ⟨e, m⟩ &#x3C;;> exact Sum.inr_ne_inl (congrArg Sigma.fst h)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFree/ProtectedNetworks.lean#L133-L222">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m63">Passage 63</a>, page 21 (paper.tex, lines 1614–1630)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

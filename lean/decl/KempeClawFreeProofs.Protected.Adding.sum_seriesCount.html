@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Adding.sum_seriesCount · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Adding.sum_seriesCount</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Adding.SeriesPhysicalCounts</code></p>
+<p>Proves part of Lemma 4.12 (<code>lem:reduct</code>) of the paper.
+In total, every negator of the network has four digons for each of its <code>k - 3</code> later inverting
+components.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves part of Lemma 4.12 (`lem:reduct`) of the paper.</span></span>
+<span class="line"><span class="sh5">In total, every negator of the network has four digons for each of its `k - 3` later inverting</span></span>
+<span class="line"><span class="sh5">components.</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> sum_seriesCount</span><span class="sh3"> (I : Network.Input) (k : ℕ) :</span></span>
+<span class="line"><span class="sh3">    ∑ e, seriesCount I k e =</span></span>
+<span class="line"><span class="sh3">      ((∑ z, gateNegatorCount (I.X.vertexType z)) + ∑ f, I.wireLength f) *</span></span>
+<span class="line"><span class="sh3">        (</span><span class="sh4">4</span><span class="sh3"> * (k - </span><span class="sh4">3</span><span class="sh3">)) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rw [seriesCount, SeriesGlue.sum_count_components]</span></span>
+<span class="line"><span class="sh1">  calc</span></span>
+<span class="line"><span class="sh3">    _ = ∑ i : I.Idx, (</span><span class="sh1">match</span><span class="sh3"> i </span><span class="sh1">with</span></span>
+<span class="line"><span class="sh3">      | .inl (.inl z) => gateNegatorCount (I.X.vertexType z) * (</span><span class="sh4">4</span><span class="sh3"> * (k - </span><span class="sh4">3</span><span class="sh3">))</span></span>
+<span class="line"><span class="sh3">      | .inl (.inr _) => </span><span class="sh4">0</span></span>
+<span class="line"><span class="sh3">      | .inr _ => </span><span class="sh4">4</span><span class="sh3"> * (k - </span><span class="sh4">3</span><span class="sh3">)) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">      apply Finset.sum_congr rfl</span></span>
+<span class="line"><span class="sh3">      intro i _</span></span>
+<span class="line"><span class="sh3">      rcases i </span><span class="sh1">with</span><span class="sh3"> (z | z) | w</span></span>
+<span class="line"><span class="sh3">      · exact sum_gateSeriesCount k (I.X.vertexType z)</span></span>
+<span class="line"><span class="sh3">      · exact Finset.sum_const_zero</span></span>
+<span class="line"><span class="sh3">      · exact sum_negatorSeriesCount k</span></span>
+<span class="line"><span class="sh3">    _ = _ := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">      simp only [Fintype.sum_sum_type, Finset.sum_const_zero, add_zero,</span></span>
+<span class="line"><span class="sh3">        Finset.sum_const, Finset.card_univ, Fintype.card_sigma, Fintype.card_fin, nsmul_eq_mul]</span></span>
+<span class="line"><span class="sh3">      rw [← Finset.sum_mul, ← Nat.add_mul]</span></span>
+<span class="line"><span class="sh3">      simp</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Adding/SeriesPhysicalCounts.lean#L97-L122">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m143">Passage 143</a>, page 33 (paper.tex, lines 2390–2399)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

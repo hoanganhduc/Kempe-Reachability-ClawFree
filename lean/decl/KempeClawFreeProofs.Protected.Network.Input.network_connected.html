@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Network.Input.network_connected · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Network.Input.network_connected</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.Network</code></p>
+<p>The network is connected when the source graph is connected (<code>sec:network</code>).</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- The network is connected when the source graph is connected (`sec:network`). -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> network_connected</span><span class="sh3"> (hconn : I.X.Connected) : Connected (I.network hk) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  refine (I.netPairs hk).toPairing.connected (</span><span class="sh1">fun</span><span class="sh3"> i => ?_) ?_</span></span>
+<span class="line"><span class="sh3">  · rcases i </span><span class="sh1">with</span><span class="sh3"> (z | z) | ⟨f, i⟩</span></span>
+<span class="line"><span class="sh3">    · exact gate_connected hk _</span></span>
+<span class="line"><span class="sh3">    · exact triangle_connected</span></span>
+<span class="line"><span class="sh3">    · exact negator_connected hk</span></span>
+<span class="line"><span class="sh3">  · obtain ⟨z₀⟩ := hconn.nonempty</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> key : ∀ i, (I.netPairs hk).toPairing.componentGraph.Reachable (I.gateIdx z₀) i := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">      rintro ((z | z) | ⟨f, i⟩)</span></span>
+<span class="line"><span class="sh3">      · exact I.reachable_gate_gate hk hconn z₀ z</span></span>
+<span class="line"><span class="sh3">      · exact (I.reachable_gate_gate hk hconn z₀ z).trans (I.reachable_tri_gate hk z).symm</span></span>
+<span class="line"><span class="sh3">      · exact (I.reachable_gate_gate hk hconn z₀ _).trans (I.reachable_gate_wire hk f i.val i.</span><span class="sh4">2</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">    exact (SimpleGraph.connected_iff _).</span><span class="sh4">2</span><span class="sh3"> ⟨</span><span class="sh1">fun</span><span class="sh3"> i i' => (key i).symm.trans (key i'), ⟨I.gateIdx z₀⟩⟩</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/Network.lean#L529-L542">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m183">Passage 183</a>, page 40 (paper.tex, lines 2764–2774)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

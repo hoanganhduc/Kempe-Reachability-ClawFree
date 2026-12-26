@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Blocks.lift · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean def</p><h1><code>KempeClawFreeProofs.Blocks.lift</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Blocks</code></p>
+<p><code>lem:blocks</code>(c): the proper <code>k</code>-edge-coloring <code>\overline{φ}</code> of <code>B(G)</code> lifted from a
+coloring <code>φ</code> of <code>G</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:blocks`(c): the proper `k`-edge-coloring `\overline{φ}` of `B(G)` lifted from a</span></span>
+<span class="line"><span class="sh5">coloring `φ` of `G`. -/</span></span>
+<span class="line"><span class="sh1">noncomputable</span><span class="sh1"> def</span><span class="sh2"> lift</span><span class="sh3"> (G : Multipole) (num : (g : G.Vertex) → Fin k ≃ {e // G.Incident g e})</span></span>
+<span class="line"><span class="sh3">    {φ : G.Edge → Fin k} (hφ : G.IsColouring k φ) : EdgeColouring (blocks G num) k :=</span></span>
+<span class="line"><span class="sh3">  Coloring.mk (</span><span class="sh1">fun</span><span class="sh3"> e => liftSym num φ e.</span><span class="sh4">1</span><span class="sh3">) (</span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    intro e₁ e₂ h</span></span>
+<span class="line"><span class="sh3">    obtain ⟨hne, v, hv₁, hv₂⟩ := lineGraph_adj_iff_exists.</span><span class="sh4">1</span><span class="sh3"> h</span></span>
+<span class="line"><span class="sh3">    obtain ⟨x, hx⟩ := Sym2.mem_iff_exists.</span><span class="sh4">1</span><span class="sh3"> hv₁</span></span>
+<span class="line"><span class="sh3">    obtain ⟨y, hy⟩ := Sym2.mem_iff_exists.</span><span class="sh4">1</span><span class="sh3"> hv₂</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hadjx : (blocks G num).Adj v x := </span><span class="sh1">by</span><span class="sh3"> rw [← mem_edgeSet, ← hx]; exact e₁.</span><span class="sh4">2</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hadjy : (blocks G num).Adj v y := </span><span class="sh1">by</span><span class="sh3"> rw [← mem_edgeSet, ← hy]; exact e₂.</span><span class="sh4">2</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hxy : x ≠ y := </span><span class="sh1">fun</span><span class="sh3"> hxy => hne (Subtype.ext (</span><span class="sh1">by</span><span class="sh3"> rw [hx, hy, hxy]))</span></span>
+<span class="line"><span class="sh1">    show</span><span class="sh3"> liftSym num φ e₁.</span><span class="sh4">1</span><span class="sh3"> ≠ liftSym num φ e₂.</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh3">    rw [hx, hy]</span></span>
+<span class="line"><span class="sh3">    simp only [liftSym, Sym2.lift_mk]</span></span>
+<span class="line"><span class="sh3">    exact liftPair_ne num hφ hadjx hadjy hxy)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Blocks.lean#L546-L561">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m180">Passage 180</a>, page 39 (paper.tex, lines 2703–2717)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

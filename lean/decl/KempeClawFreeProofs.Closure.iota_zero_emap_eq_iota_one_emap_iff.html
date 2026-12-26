@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Closure.iota_zero_emap_eq_iota_one_emap_iff · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Closure.iota_zero_emap_eq_iota_one_emap_iff</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Closure</code></p>
+<p>Proves part of Lemma 5.2 (<code>lem:closure-graph</code>) of the paper.
+<code>ι_0(f) = ι_1(f&#x27;)</code> holds exactly when <code>f = f&#x27;</code> is a dangling edge (<code>sec:double</code>).</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves part of Lemma 5.2 (`lem:closure-graph`) of the paper.</span></span>
+<span class="line"><span class="sh5">`ι_0(f) = ι_1(f')` holds exactly when `f = f'` is a dangling edge (`sec:double`).</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> iota_zero_emap_eq_iota_one_emap_iff</span><span class="sh3"> (f f' : F.Edge) :</span></span>
+<span class="line"><span class="sh3">    (iota F </span><span class="sh4">0</span><span class="sh3">).emap f = (iota F </span><span class="sh4">1</span><span class="sh3">).emap f' ↔ f = f' ∧ F.IsDangling f := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rw [← Subtype.val_inj, iota_zero_emap_val]</span></span>
+<span class="line"><span class="sh3">  by_cases hf' : F.IsDangling f'</span></span>
+<span class="line"><span class="sh3">  · rw [iota_one_emap_val_of_isDangling F hf', sigma_mk_injective.eq_iff]</span></span>
+<span class="line"><span class="sh3">    constructor</span></span>
+<span class="line"><span class="sh3">    · rintro rfl</span></span>
+<span class="line"><span class="sh3">      exact ⟨rfl, hf'⟩</span></span>
+<span class="line"><span class="sh3">    · exact </span><span class="sh1">fun</span><span class="sh3"> h => h.</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh3">  · rw [iota_one_emap_val_of_not_isDangling F hf']</span></span>
+<span class="line"><span class="sh3">    constructor</span></span>
+<span class="line"><span class="sh3">    · intro h</span></span>
+<span class="line"><span class="sh3">      exact (zero_ne_one_fin2 (congrArg Sigma.fst h)).elim</span></span>
+<span class="line"><span class="sh3">    · rintro ⟨rfl, hf⟩</span></span>
+<span class="line"><span class="sh3">      exact absurd hf hf'</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Closure.lean#L78-L96">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m161">Passage 161</a>, page 37 (paper.tex, lines 2592–2612)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

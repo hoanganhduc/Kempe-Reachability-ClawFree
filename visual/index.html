@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Visual companion · Kempe Reachability with k ≥ 3 Colors Is PSPACE-Complete on Claw-Free Graphs</title>
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../index.html">Home</a><a href="../visual/index.html" aria-current="page">Visual</a><a href="../lean/index.html">Lean</a><a href="../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Visual companion</p><h1>Kempe Reachability with k ≥ 3 Colors Is PSPACE-Complete on Claw-Free Graphs</h1>
+<p class="facts">46 numbered results in 5 sections · <a href="checks/index.html">What was checked</a></p>
+<p class="meaning">Statements and proofs on these pages are quoted from the LaTeX source of the paper; nothing is retyped.</p>
+<figure class="graph"><figcaption>An arrow from A to B means that the proof of B (solid line) or its statement (dashed line) refers to A with <code>\ref</code>. The arrows are taken from the source and are not checked: a reference is not always a use.</figcaption><div class="graph-scroll"><svg width="1125pt" height="343pt"
+ viewBox="0.00 0.00 1125.00 343.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 339)">
+<title>results</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-339 1121,-339 1121,4 -4,4"/>
+<g id="node1" class="node">
+<title>thm:main</title>
+<g id="a_node1"><a xlink:href="r/thm~3a~main/index.html" xlink:title="Theorem 1.1">
+<path fill="none" stroke="#1f2328" d="M1000.17,-131C1000.17,-131 928.83,-131 928.83,-131 925.17,-131 921.5,-127.33 921.5,-123.67 921.5,-123.67 921.5,-116.33 921.5,-116.33 921.5,-112.67 925.17,-109 928.83,-109 928.83,-109 1000.17,-109 1000.17,-109 1003.83,-109 1007.5,-112.67 1007.5,-116.33 1007.5,-116.33 1007.5,-123.67 1007.5,-123.67 1007.5,-127.33 1003.83,-131 1000.17,-131"/>
+<text text-anchor="middle" x="964.5" y="-117.2" font-family="sans-serif" font-size="11.00">Theorem 1.1</text>
+</a>
+</g>
+</g>
+<g id="node2" class="node">
+<title>def:problem</title>
+<g id="a_node2"><a xlink:href="r/def~3a~problem/index.html" xlink:title="Definition 2.1 (Kempe Reachability)">
+<path fill="none" stroke="#0b5cad" d="M86.17,-217C86.17,-217 10.83,-217 10.83,-217 7.17,-217 3.5,-213.33 3.5,-209.67 3.5,-209.67 3.5,-202.33 3.5,-202.33 3.5,-198.67 7.17,-195 10.83,-195 10.83,-195 86.17,-195 86.17,-195 89.83,-195 93.5,-198.67 93.5,-202.33 93.5,-202.33 93.5,-209.67 93.5,-209.67 93.5,-213.33 89.83,-217 86.17,-217"/>
+<text text-anchor="middle" x="48.5" y="-203.2" font-family="sans-serif" font-size="11.00">Definition 2.1</text>
+</a>
+</g>
+</g>
+<g id="node3" class="node">
+<title>prop:membership</title>
+<g id="a_node3"><a xlink:href="r/prop~3a~membership/index.html" xlink:title="Proposition 2.2">
+<path fill="none" stroke="#59636e" d="M891.67,-100C891.67,-100 807.33,-100 807.33,-100 803.67,-100 800,-96.33 800,-92.67 800,-92.67 800,-85.33 800,-85.33 800,-81.67 803.67,-78 807.33,-78 807.33,-78 891.67,-78 891.67,-78 895.33,-78 899,-81.67 899,-85.33 899,-85.33 899,-92.67 899,-92.67 899,-96.33 895.33,-100 891.67,-100"/>
+<text text-anchor="middle" x="849.5" y="-86.2" font-family="sans-serif" font-size="11.00">Proposition 2.2</text>
+</a>
+</g>
+</g>
+<g id="edge1" class="edge">
+<title>prop:membership&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M890.66,-100.02C899.21,-102.36 908.32,-104.86 917.08,-107.27"/>
+<polygon fill="#59636e" stroke="#59636e" points="916.75,-109.35 923.09,-108.91 917.86,-105.3 916.75,-109.35"/>
+</g>
+<g id="node4" class="node">
+<title>lem:transfer</title>
+<g id="a_node4"><a xlink:href="r/lem~3a~transfer/index.html" xlink:title="Lemma 2.3">
+<path fill="none" stroke="#59636e" d="M881.17,-69C881.17,-69 817.83,-69 817.83,-69 814.17,-69 810.5,-65.33 810.5,-61.67 810.5,-61.67 810.5,-54.33 810.5,-54.33 810.5,-50.67 814.17,-47 817.83,-47 817.83,-47 881.17,-47 881.17,-47 884.83,-47 888.5,-50.67 888.5,-54.33 888.5,-54.33 888.5,-61.67 888.5,-61.67 888.5,-65.33 884.83,-69 881.17,-69"/>
+<text text-anchor="middle" x="849.5" y="-55.2" font-family="sans-serif" font-size="11.00">Lemma 2.3</text>
+</a>
+</g>
+</g>
+<g id="edge2" class="edge">
+<title>lem:transfer&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M888.58,-68.44C892.16,-69.82 895.69,-71.34 899,-73 916.28,-81.66 933.87,-94.84 946.31,-105.04"/>
+<polygon fill="#59636e" stroke="#59636e" points="945.03,-106.7 950.98,-108.92 947.72,-103.47 945.03,-106.7"/>
+</g>
+<g id="node46" class="node">
+<title>cor:source&#45;equivalence</title>
+<g id="a_node46"><a xlink:href="r/cor~3a~source-equivalence/index.html" xlink:title="Corollary 5.9">
+<path fill="none" stroke="#1f2328" d="M1109.67,-69C1109.67,-69 1037.33,-69 1037.33,-69 1033.67,-69 1030,-65.33 1030,-61.67 1030,-61.67 1030,-54.33 1030,-54.33 1030,-50.67 1033.67,-47 1037.33,-47 1037.33,-47 1109.67,-47 1109.67,-47 1113.33,-47 1117,-50.67 1117,-54.33 1117,-54.33 1117,-61.67 1117,-61.67 1117,-65.33 1113.33,-69 1109.67,-69"/>
+<text text-anchor="middle" x="1073.5" y="-55.2" font-family="sans-serif" font-size="11.00">Corollary 5.9</text>
+</a>
+</g>
+</g>
+<g id="edge62" class="edge">
+<title>lem:transfer&#45;&gt;cor:source&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M888.66,-58C926.04,-58 983.15,-58 1023.79,-58"/>
+<polygon fill="#59636e" stroke="#59636e" points="1023.91,-60.1 1029.91,-58 1023.91,-55.9 1023.91,-60.1"/>
+</g>
+<g id="node5" class="node">
+<title>lem:line&#45;graphs</title>
+<g id="a_node5"><a xlink:href="r/lem~3a~line-graphs/index.html" xlink:title="Lemma 2.4">
+<path fill="none" stroke="#59636e" d="M881.17,-38C881.17,-38 817.83,-38 817.83,-38 814.17,-38 810.5,-34.33 810.5,-30.67 810.5,-30.67 810.5,-23.33 810.5,-23.33 810.5,-19.67 814.17,-16 817.83,-16 817.83,-16 881.17,-16 881.17,-16 884.83,-16 888.5,-19.67 888.5,-23.33 888.5,-23.33 888.5,-30.67 888.5,-30.67 888.5,-34.33 884.83,-38 881.17,-38"/>
+<text text-anchor="middle" x="849.5" y="-24.2" font-family="sans-serif" font-size="11.00">Lemma 2.4</text>
+</a>
+</g>
+</g>
+<g id="edge7" class="edge">
+<title>lem:line&#45;graphs&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M888.56,-36.38C892.23,-37.98 895.78,-39.84 899,-42 923.22,-58.21 943.13,-86.15 954.15,-103.82"/>
+<polygon fill="#59636e" stroke="#59636e" points="952.36,-104.92 957.28,-108.95 955.94,-102.74 952.36,-104.92"/>
+</g>
+<g id="edge61" class="edge">
+<title>lem:line&#45;graphs&#45;&gt;cor:source&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M888.66,-32.33C926.04,-37.55 983.15,-45.52 1023.79,-51.2"/>
+<polygon fill="#59636e" stroke="#59636e" points="1023.68,-53.3 1029.91,-52.05 1024.26,-49.14 1023.68,-53.3"/>
+</g>
+<g id="node6" class="node">
+<title>lem:parity</title>
+<g id="a_node6"><a xlink:href="r/lem~3a~parity/index.html" xlink:title="Lemma 2.5 (Parity Lemma)">
+<path fill="none" stroke="#59636e" d="M80.17,-49C80.17,-49 16.83,-49 16.83,-49 13.17,-49 9.5,-45.33 9.5,-41.67 9.5,-41.67 9.5,-34.33 9.5,-34.33 9.5,-30.67 13.17,-27 16.83,-27 16.83,-27 80.17,-27 80.17,-27 83.83,-27 87.5,-30.67 87.5,-34.33 87.5,-34.33 87.5,-41.67 87.5,-41.67 87.5,-45.33 83.83,-49 80.17,-49"/>
+<text text-anchor="middle" x="48.5" y="-35.2" font-family="sans-serif" font-size="11.00">Lemma 2.5</text>
+</a>
+</g>
+</g>
+<g id="node16" class="node">
+<title>lem:negator&#45;law</title>
+<g id="a_node16"><a xlink:href="r/lem~3a~negator-law/index.html" xlink:title="Lemma 3.4">
+<path fill="none" stroke="#59636e" d="M199.17,-186C199.17,-186 135.83,-186 135.83,-186 132.17,-186 128.5,-182.33 128.5,-178.67 128.5,-178.67 128.5,-171.33 128.5,-171.33 128.5,-167.67 132.17,-164 135.83,-164 135.83,-164 199.17,-164 199.17,-164 202.83,-164 206.5,-167.67 206.5,-171.33 206.5,-171.33 206.5,-178.67 206.5,-178.67 206.5,-182.33 202.83,-186 199.17,-186"/>
+<text text-anchor="middle" x="167.5" y="-172.2" font-family="sans-serif" font-size="11.00">Lemma 3.4</text>
+</a>
+</g>
+</g>
+<g id="edge13" class="edge">
+<title>lem:parity&#45;&gt;lem:negator&#45;law</title>
+<path fill="none" stroke="#59636e" d="M68.25,-49.03C77.95,-55.54 89.33,-64.55 97,-75 113.55,-97.56 103.02,-111.03 119,-134 125.93,-143.96 135.82,-153.01 144.78,-160.06"/>
+<polygon fill="#59636e" stroke="#59636e" points="143.6,-161.8 149.64,-163.77 146.14,-158.46 143.6,-161.8"/>
+</g>
+<g id="node41" class="node">
+<title>lem:blocks</title>
+<g id="a_node41"><a xlink:href="r/lem~3a~blocks/index.html" xlink:title="Lemma 5.4">
+<path fill="none" stroke="#59636e" d="M763.17,-68C763.17,-68 699.83,-68 699.83,-68 696.17,-68 692.5,-64.33 692.5,-60.67 692.5,-60.67 692.5,-53.33 692.5,-53.33 692.5,-49.67 696.17,-46 699.83,-46 699.83,-46 763.17,-46 763.17,-46 766.83,-46 770.5,-49.67 770.5,-53.33 770.5,-53.33 770.5,-60.67 770.5,-60.67 770.5,-64.33 766.83,-68 763.17,-68"/>
+<text text-anchor="middle" x="731.5" y="-54.2" font-family="sans-serif" font-size="11.00">Lemma 5.4</text>
+</a>
+</g>
+</g>
+<g id="edge47" class="edge">
+<title>lem:parity&#45;&gt;lem:blocks</title>
+<path fill="none" stroke="#59636e" d="M87.84,-27.72C133.24,-16.46 211.3,0 279.5,0 279.5,0 279.5,0 500.5,0 536.92,0 632.97,-27.26 688.76,-44.08"/>
+<polygon fill="#59636e" stroke="#59636e" points="688.34,-46.15 694.69,-45.87 689.55,-42.13 688.34,-46.15"/>
+</g>
+<g id="node7" class="node">
+<title>prop:source</title>
+<g id="a_node7"><a xlink:href="r/prop~3a~source/index.html" xlink:title="Proposition 2.6">
+<path fill="none" stroke="#59636e" d="M655.67,-273C655.67,-273 571.33,-273 571.33,-273 567.67,-273 564,-269.33 564,-265.67 564,-265.67 564,-258.33 564,-258.33 564,-254.67 567.67,-251 571.33,-251 571.33,-251 655.67,-251 655.67,-251 659.33,-251 663,-254.67 663,-258.33 663,-258.33 663,-265.67 663,-265.67 663,-269.33 659.33,-273 655.67,-273"/>
+<text text-anchor="middle" x="613.5" y="-259.2" font-family="sans-serif" font-size="11.00">Proposition 2.6</text>
+</a>
+</g>
+</g>
+<g id="node10" class="node">
+<title>cor:tait&#45;source</title>
+<g id="a_node10"><a xlink:href="r/cor~3a~tait-source/index.html" xlink:title="Corollary 2.9">
+<path fill="none" stroke="#1f2328" d="M767.67,-273C767.67,-273 695.33,-273 695.33,-273 691.67,-273 688,-269.33 688,-265.67 688,-265.67 688,-258.33 688,-258.33 688,-254.67 691.67,-251 695.33,-251 695.33,-251 767.67,-251 767.67,-251 771.33,-251 775,-254.67 775,-258.33 775,-258.33 775,-265.67 775,-265.67 775,-269.33 771.33,-273 767.67,-273"/>
+<text text-anchor="middle" x="731.5" y="-259.2" font-family="sans-serif" font-size="11.00">Corollary 2.9</text>
+</a>
+</g>
+</g>
+<g id="edge9" class="edge">
+<title>prop:source&#45;&gt;cor:tait&#45;source</title>
+<path fill="none" stroke="#59636e" d="M663.02,-262C669.17,-262 675.46,-262 681.61,-262"/>
+<polygon fill="#59636e" stroke="#59636e" points="681.71,-264.1 687.71,-262 681.71,-259.9 681.71,-264.1"/>
+</g>
+<g id="node8" class="node">
+<title>lem:protected&#45;endpoint&#45;completion</title>
+<g id="a_node8"><a xlink:href="r/lem~3a~protected-endpoint-completion/index.html" xlink:title="Lemma 2.7">
+<path fill="none" stroke="#59636e" d="M645.17,-304C645.17,-304 581.83,-304 581.83,-304 578.17,-304 574.5,-300.33 574.5,-296.67 574.5,-296.67 574.5,-289.33 574.5,-289.33 574.5,-285.67 578.17,-282 581.83,-282 581.83,-282 645.17,-282 645.17,-282 648.83,-282 652.5,-285.67 652.5,-289.33 652.5,-289.33 652.5,-296.67 652.5,-296.67 652.5,-300.33 648.83,-304 645.17,-304"/>
+<text text-anchor="middle" x="613.5" y="-290.2" font-family="sans-serif" font-size="11.00">Lemma 2.7</text>
+</a>
+</g>
+</g>
+<g id="edge10" class="edge">
+<title>lem:protected&#45;endpoint&#45;completion&#45;&gt;cor:tait&#45;source</title>
+<path fill="none" stroke="#59636e" d="M652.8,-282.76C662.51,-280.17 673.06,-277.35 683.16,-274.65"/>
+<polygon fill="#59636e" stroke="#59636e" points="683.79,-276.66 689.04,-273.08 682.7,-272.6 683.79,-276.66"/>
+</g>
+<g id="node45" class="node">
+<title>cor:edge&#45;equivalence</title>
+<g id="a_node45"><a xlink:href="r/cor~3a~edge-equivalence/index.html" xlink:title="Corollary 5.8">
+<path fill="none" stroke="#1f2328" d="M1000.67,-212C1000.67,-212 928.33,-212 928.33,-212 924.67,-212 921,-208.33 921,-204.67 921,-204.67 921,-197.33 921,-197.33 921,-193.67 924.67,-190 928.33,-190 928.33,-190 1000.67,-190 1000.67,-190 1004.33,-190 1008,-193.67 1008,-197.33 1008,-197.33 1008,-204.67 1008,-204.67 1008,-208.33 1004.33,-212 1000.67,-212"/>
+<text text-anchor="middle" x="964.5" y="-198.2" font-family="sans-serif" font-size="11.00">Corollary 5.8</text>
+</a>
+</g>
+</g>
+<g id="edge57" class="edge">
+<title>lem:protected&#45;endpoint&#45;completion&#45;&gt;cor:edge&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M652.7,-292.74C686.19,-291.74 735.94,-288.4 778,-278 837.28,-263.34 902.27,-232.7 937.41,-214.81"/>
+<polygon fill="#59636e" stroke="#59636e" points="938.41,-216.66 942.79,-212.05 936.49,-212.92 938.41,-216.66"/>
+</g>
+<g id="node9" class="node">
+<title>prop:tait&#45;source</title>
+<g id="a_node9"><a xlink:href="r/prop~3a~tait-source/index.html" xlink:title="Proposition 2.8">
+<path fill="none" stroke="#59636e" d="M655.67,-335C655.67,-335 571.33,-335 571.33,-335 567.67,-335 564,-331.33 564,-327.67 564,-327.67 564,-320.33 564,-320.33 564,-316.67 567.67,-313 571.33,-313 571.33,-313 655.67,-313 655.67,-313 659.33,-313 663,-316.67 663,-320.33 663,-320.33 663,-327.67 663,-327.67 663,-331.33 659.33,-335 655.67,-335"/>
+<text text-anchor="middle" x="613.5" y="-321.2" font-family="sans-serif" font-size="11.00">Proposition 2.8</text>
+</a>
+</g>
+</g>
+<g id="edge11" class="edge">
+<title>prop:tait&#45;source&#45;&gt;cor:tait&#45;source</title>
+<path fill="none" stroke="#59636e" d="M653.82,-312.99C656.97,-311.76 660.07,-310.43 663,-309 680.9,-300.26 699.33,-287.09 712.4,-276.92"/>
+<polygon fill="#59636e" stroke="#59636e" points="713.91,-278.41 717.31,-273.04 711.3,-275.11 713.91,-278.41"/>
+</g>
+<g id="edge58" class="edge">
+<title>prop:tait&#45;source&#45;&gt;cor:edge&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M663.1,-321.09C722.09,-315.82 823.08,-301.07 899,-260 919.21,-249.07 938.08,-230.43 950.12,-217.02"/>
+<polygon fill="#59636e" stroke="#59636e" points="951.85,-218.24 954.24,-212.35 948.7,-215.46 951.85,-218.24"/>
+</g>
+<g id="edge3" class="edge">
+<title>cor:tait&#45;source&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M738.99,-250.88C749.5,-233.94 771.93,-201.96 800,-186 838.95,-163.85 857.9,-184.85 899,-167 916.95,-159.2 934.73,-145.7 947.06,-135.17"/>
+<polygon fill="#59636e" stroke="#59636e" points="948.53,-136.67 951.67,-131.15 945.77,-133.51 948.53,-136.67"/>
+</g>
+<g id="node43" class="node">
+<title>thm:equivalence</title>
+<g id="a_node43"><a xlink:href="r/thm~3a~equivalence/index.html" xlink:title="Theorem 5.6">
+<path fill="none" stroke="#1f2328" d="M885.17,-162C885.17,-162 813.83,-162 813.83,-162 810.17,-162 806.5,-158.33 806.5,-154.67 806.5,-154.67 806.5,-147.33 806.5,-147.33 806.5,-143.67 810.17,-140 813.83,-140 813.83,-140 885.17,-140 885.17,-140 888.83,-140 892.5,-143.67 892.5,-147.33 892.5,-147.33 892.5,-154.67 892.5,-154.67 892.5,-158.33 888.83,-162 885.17,-162"/>
+<text text-anchor="middle" x="849.5" y="-148.2" font-family="sans-serif" font-size="11.00">Theorem 5.6</text>
+</a>
+</g>
+</g>
+<g id="edge56" class="edge">
+<title>cor:tait&#45;source&#45;&gt;thm:equivalence</title>
+<path fill="none" stroke="#59636e" stroke-dasharray="5,2" d="M741.93,-250.71C751.39,-239.22 766.22,-220.75 778,-204 788.57,-188.97 785.74,-180.59 800,-169 801.6,-167.7 803.31,-166.48 805.09,-165.35"/>
+<polygon fill="#59636e" stroke="#59636e" points="806.44,-167 810.61,-162.2 804.35,-163.35 806.44,-167"/>
+</g>
+<g id="node11" class="node">
+<title>lem:q&#45;core</title>
+<g id="a_node11"><a xlink:href="r/lem~3a~q-core/index.html" xlink:title="Lemma 2.10">
+<path fill="none" stroke="#59636e" d="M534.67,-335C534.67,-335 464.33,-335 464.33,-335 460.67,-335 457,-331.33 457,-327.67 457,-327.67 457,-320.33 457,-320.33 457,-316.67 460.67,-313 464.33,-313 464.33,-313 534.67,-313 534.67,-313 538.33,-313 542,-316.67 542,-320.33 542,-320.33 542,-327.67 542,-327.67 542,-331.33 538.33,-335 534.67,-335"/>
+<text text-anchor="middle" x="499.5" y="-321.2" font-family="sans-serif" font-size="11.00">Lemma 2.10</text>
+</a>
+</g>
+</g>
+<g id="edge8" class="edge">
+<title>lem:q&#45;core&#45;&gt;prop:tait&#45;source</title>
+<path fill="none" stroke="#59636e" d="M542.2,-324C547.3,-324 552.57,-324 557.82,-324"/>
+<polygon fill="#59636e" stroke="#59636e" points="557.96,-326.1 563.96,-324 557.96,-321.9 557.96,-326.1"/>
+</g>
+<g id="node12" class="node">
+<title>lem:free&#45;parity</title>
+<g id="a_node12"><a xlink:href="r/lem~3a~free-parity/index.html" xlink:title="Lemma 2.11">
+<path fill="none" stroke="#59636e" d="M83.67,-248C83.67,-248 13.33,-248 13.33,-248 9.67,-248 6,-244.33 6,-240.67 6,-240.67 6,-233.33 6,-233.33 6,-229.67 9.67,-226 13.33,-226 13.33,-226 83.67,-226 83.67,-226 87.33,-226 91,-229.67 91,-233.33 91,-233.33 91,-240.67 91,-240.67 91,-244.33 87.33,-248 83.67,-248"/>
+<text text-anchor="middle" x="48.5" y="-234.2" font-family="sans-serif" font-size="11.00">Lemma 2.11</text>
+</a>
+</g>
+</g>
+<g id="node13" class="node">
+<title>def:inverting</title>
+<g id="a_node13"><a xlink:href="r/def~3a~inverting/index.html" xlink:title="Definition 3.1">
+<path fill="none" stroke="#0b5cad" d="M86.17,-102C86.17,-102 10.83,-102 10.83,-102 7.17,-102 3.5,-98.33 3.5,-94.67 3.5,-94.67 3.5,-87.33 3.5,-87.33 3.5,-83.67 7.17,-80 10.83,-80 10.83,-80 86.17,-80 86.17,-80 89.83,-80 93.5,-83.67 93.5,-87.33 93.5,-87.33 93.5,-94.67 93.5,-94.67 93.5,-98.33 89.83,-102 86.17,-102"/>
+<text text-anchor="middle" x="48.5" y="-88.2" font-family="sans-serif" font-size="11.00">Definition 3.1</text>
+</a>
+</g>
+</g>
+<g id="node25" class="node">
+<title>lem:w3</title>
+<g id="a_node25"><a xlink:href="r/lem~3a~w3/index.html" xlink:title="Lemma 4.2">
+<path fill="none" stroke="#59636e" d="M312.17,-99C312.17,-99 248.83,-99 248.83,-99 245.17,-99 241.5,-95.33 241.5,-91.67 241.5,-91.67 241.5,-84.33 241.5,-84.33 241.5,-80.67 245.17,-77 248.83,-77 248.83,-77 312.17,-77 312.17,-77 315.83,-77 319.5,-80.67 319.5,-84.33 319.5,-84.33 319.5,-91.67 319.5,-91.67 319.5,-95.33 315.83,-99 312.17,-99"/>
+<text text-anchor="middle" x="280.5" y="-85.2" font-family="sans-serif" font-size="11.00">Lemma 4.2</text>
+</a>
+</g>
+</g>
+<g id="edge25" class="edge">
+<title>def:inverting&#45;&gt;lem:w3</title>
+<path fill="none" stroke="#59636e" d="M82.71,-79.98C94.08,-76.73 106.97,-73.61 119,-72 161.73,-66.26 173.22,-66.69 216,-72 222.56,-72.81 229.43,-74.09 236.11,-75.56"/>
+<polygon fill="#59636e" stroke="#59636e" points="235.86,-77.66 242.18,-76.97 236.81,-73.57 235.86,-77.66"/>
+</g>
+<g id="node26" class="node">
+<title>lem:reversal</title>
+<g id="a_node26"><a xlink:href="r/lem~3a~reversal/index.html" xlink:title="Lemma 4.3">
+<path fill="none" stroke="#59636e" d="M199.17,-130C199.17,-130 135.83,-130 135.83,-130 132.17,-130 128.5,-126.33 128.5,-122.67 128.5,-122.67 128.5,-115.33 128.5,-115.33 128.5,-111.67 132.17,-108 135.83,-108 135.83,-108 199.17,-108 199.17,-108 202.83,-108 206.5,-111.67 206.5,-115.33 206.5,-115.33 206.5,-122.67 206.5,-122.67 206.5,-126.33 202.83,-130 199.17,-130"/>
+<text text-anchor="middle" x="167.5" y="-116.2" font-family="sans-serif" font-size="11.00">Lemma 4.3</text>
+</a>
+</g>
+</g>
+<g id="edge27" class="edge">
+<title>def:inverting&#45;&gt;lem:reversal</title>
+<path fill="none" stroke="#59636e" d="M93.73,-101.59C103.08,-103.82 112.94,-106.18 122.28,-108.42"/>
+<polygon fill="#59636e" stroke="#59636e" points="122.01,-110.51 128.33,-109.87 122.99,-106.43 122.01,-110.51"/>
+</g>
+<g id="node14" class="node">
+<title>lem:inverting</title>
+<g id="a_node14"><a xlink:href="r/lem~3a~inverting/index.html" xlink:title="Lemma 3.2">
+<path fill="none" stroke="#59636e" d="M80.17,-186C80.17,-186 16.83,-186 16.83,-186 13.17,-186 9.5,-182.33 9.5,-178.67 9.5,-178.67 9.5,-171.33 9.5,-171.33 9.5,-167.67 13.17,-164 16.83,-164 16.83,-164 80.17,-164 80.17,-164 83.83,-164 87.5,-167.67 87.5,-171.33 87.5,-171.33 87.5,-178.67 87.5,-178.67 87.5,-182.33 83.83,-186 80.17,-186"/>
+<text text-anchor="middle" x="48.5" y="-172.2" font-family="sans-serif" font-size="11.00">Lemma 3.2</text>
+</a>
+</g>
+</g>
+<g id="edge12" class="edge">
+<title>lem:inverting&#45;&gt;lem:negator&#45;law</title>
+<path fill="none" stroke="#59636e" d="M87.81,-175C98.72,-175 110.7,-175 121.94,-175"/>
+<polygon fill="#59636e" stroke="#59636e" points="122.1,-177.1 128.1,-175 122.1,-172.9 122.1,-177.1"/>
+</g>
+<g id="node15" class="node">
+<title>def:negator</title>
+<g id="a_node15"><a xlink:href="r/def~3a~negator/index.html" xlink:title="Definition 3.3">
+<path fill="none" stroke="#0b5cad" d="M86.17,-279C86.17,-279 10.83,-279 10.83,-279 7.17,-279 3.5,-275.33 3.5,-271.67 3.5,-271.67 3.5,-264.33 3.5,-264.33 3.5,-260.67 7.17,-257 10.83,-257 10.83,-257 86.17,-257 86.17,-257 89.83,-257 93.5,-260.67 93.5,-264.33 93.5,-264.33 93.5,-271.67 93.5,-271.67 93.5,-275.33 89.83,-279 86.17,-279"/>
+<text text-anchor="middle" x="48.5" y="-265.2" font-family="sans-serif" font-size="11.00">Definition 3.3</text>
+</a>
+</g>
+</g>
+<g id="node19" class="node">
+<title>lem:triangle</title>
+<g id="a_node19"><a xlink:href="r/lem~3a~triangle/index.html" xlink:title="Lemma 3.7">
+<path fill="none" stroke="#59636e" d="M312.17,-222C312.17,-222 248.83,-222 248.83,-222 245.17,-222 241.5,-218.33 241.5,-214.67 241.5,-214.67 241.5,-207.33 241.5,-207.33 241.5,-203.67 245.17,-200 248.83,-200 248.83,-200 312.17,-200 312.17,-200 315.83,-200 319.5,-203.67 319.5,-207.33 319.5,-207.33 319.5,-214.67 319.5,-214.67 319.5,-218.33 315.83,-222 312.17,-222"/>
+<text text-anchor="middle" x="280.5" y="-208.2" font-family="sans-serif" font-size="11.00">Lemma 3.7</text>
+</a>
+</g>
+</g>
+<g id="edge14" class="edge">
+<title>lem:negator&#45;law&#45;&gt;lem:triangle</title>
+<path fill="none" stroke="#59636e" d="M202.71,-186.09C214.31,-189.86 227.38,-194.1 239.41,-198"/>
+<polygon fill="#59636e" stroke="#59636e" points="238.86,-200.03 245.21,-199.88 240.15,-196.03 238.86,-200.03"/>
+</g>
+<g id="node20" class="node">
+<title>lem:gate&#45;laws</title>
+<g id="a_node20"><a xlink:href="r/lem~3a~gate-laws/index.html" xlink:title="Lemma 3.8">
+<path fill="none" stroke="#59636e" d="M421.67,-174C421.67,-174 358.33,-174 358.33,-174 354.67,-174 351,-170.33 351,-166.67 351,-166.67 351,-159.33 351,-159.33 351,-155.67 354.67,-152 358.33,-152 358.33,-152 421.67,-152 421.67,-152 425.33,-152 429,-155.67 429,-159.33 429,-159.33 429,-166.67 429,-166.67 429,-170.33 425.33,-174 421.67,-174"/>
+<text text-anchor="middle" x="390" y="-160.2" font-family="sans-serif" font-size="11.00">Lemma 3.8</text>
+</a>
+</g>
+</g>
+<g id="edge16" class="edge">
+<title>lem:negator&#45;law&#45;&gt;lem:gate&#45;laws</title>
+<path fill="none" stroke="#59636e" d="M206.66,-172.92C245.11,-170.83 304.41,-167.6 344.87,-165.4"/>
+<polygon fill="#59636e" stroke="#59636e" points="345.06,-167.49 350.94,-165.07 344.84,-163.3 345.06,-167.49"/>
+</g>
+<g id="node21" class="node">
+<title>lem:projection</title>
+<g id="a_node21"><a xlink:href="r/lem~3a~projection/index.html" xlink:title="Lemma 3.9">
+<path fill="none" stroke="#59636e" d="M531.17,-199C531.17,-199 467.83,-199 467.83,-199 464.17,-199 460.5,-195.33 460.5,-191.67 460.5,-191.67 460.5,-184.33 460.5,-184.33 460.5,-180.67 464.17,-177 467.83,-177 467.83,-177 531.17,-177 531.17,-177 534.83,-177 538.5,-180.67 538.5,-184.33 538.5,-184.33 538.5,-191.67 538.5,-191.67 538.5,-195.33 534.83,-199 531.17,-199"/>
+<text text-anchor="middle" x="499.5" y="-185.2" font-family="sans-serif" font-size="11.00">Lemma 3.9</text>
+</a>
+</g>
+</g>
+<g id="edge20" class="edge">
+<title>lem:negator&#45;law&#45;&gt;lem:projection</title>
+<path fill="none" stroke="#59636e" d="M206.68,-176.5C268.23,-178.93 389.07,-183.69 454.28,-186.26"/>
+<polygon fill="#59636e" stroke="#59636e" points="454.33,-188.36 460.41,-186.5 454.5,-184.16 454.33,-188.36"/>
+</g>
+<g id="node17" class="node">
+<title>def:gates</title>
+<g id="a_node17"><a xlink:href="r/def~3a~gates/index.html" xlink:title="Definition 3.5">
+<path fill="none" stroke="#0b5cad" d="M769.17,-37C769.17,-37 693.83,-37 693.83,-37 690.17,-37 686.5,-33.33 686.5,-29.67 686.5,-29.67 686.5,-22.33 686.5,-22.33 686.5,-18.67 690.17,-15 693.83,-15 693.83,-15 769.17,-15 769.17,-15 772.83,-15 776.5,-18.67 776.5,-22.33 776.5,-22.33 776.5,-29.67 776.5,-29.67 776.5,-33.33 772.83,-37 769.17,-37"/>
+<text text-anchor="middle" x="731.5" y="-23.2" font-family="sans-serif" font-size="11.00">Definition 3.5</text>
+</a>
+</g>
+</g>
+<g id="node42" class="node">
+<title>lem:connected</title>
+<g id="a_node42"><a xlink:href="r/lem~3a~connected/index.html" xlink:title="Lemma 5.5">
+<path fill="none" stroke="#59636e" d="M881.17,-131C881.17,-131 817.83,-131 817.83,-131 814.17,-131 810.5,-127.33 810.5,-123.67 810.5,-123.67 810.5,-116.33 810.5,-116.33 810.5,-112.67 814.17,-109 817.83,-109 817.83,-109 881.17,-109 881.17,-109 884.83,-109 888.5,-112.67 888.5,-116.33 888.5,-116.33 888.5,-123.67 888.5,-123.67 888.5,-127.33 884.83,-131 881.17,-131"/>
+<text text-anchor="middle" x="849.5" y="-117.2" font-family="sans-serif" font-size="11.00">Lemma 5.5</text>
+</a>
+</g>
+</g>
+<g id="edge50" class="edge">
+<title>def:gates&#45;&gt;lem:connected</title>
+<path fill="none" stroke="#59636e" d="M773.37,-37.18C775.02,-38.33 776.58,-39.6 778,-41 799.15,-61.79 778.85,-83.21 800,-104 801.61,-105.58 803.39,-107.01 805.27,-108.3"/>
+<polygon fill="#59636e" stroke="#59636e" points="804.25,-110.14 810.49,-111.38 806.39,-106.52 804.25,-110.14"/>
+</g>
+<g id="node18" class="node">
+<title>def:network</title>
+<g id="a_node18"><a xlink:href="r/def~3a~network/index.html" xlink:title="Definition 3.6">
+<path fill="none" stroke="#0b5cad" d="M205.17,-266C205.17,-266 129.83,-266 129.83,-266 126.17,-266 122.5,-262.33 122.5,-258.67 122.5,-258.67 122.5,-251.33 122.5,-251.33 122.5,-247.67 126.17,-244 129.83,-244 129.83,-244 205.17,-244 205.17,-244 208.83,-244 212.5,-247.67 212.5,-251.33 212.5,-251.33 212.5,-258.67 212.5,-258.67 212.5,-262.33 208.83,-266 205.17,-266"/>
+<text text-anchor="middle" x="167.5" y="-252.2" font-family="sans-serif" font-size="11.00">Definition 3.6</text>
+</a>
+</g>
+</g>
+<g id="edge15" class="edge">
+<title>def:network&#45;&gt;lem:triangle</title>
+<path fill="none" stroke="#59636e" d="M206.14,-244C209.51,-242.75 212.84,-241.41 216,-240 226.37,-235.37 227.78,-231.95 238,-227 239.74,-226.16 241.53,-225.33 243.35,-224.52"/>
+<polygon fill="#59636e" stroke="#59636e" points="244.2,-226.44 248.88,-222.14 242.54,-222.58 244.2,-226.44"/>
+</g>
+<g id="edge19" class="edge">
+<title>def:network&#45;&gt;lem:projection</title>
+<path fill="none" stroke="#59636e" d="M212.61,-257.19C221.04,-257.53 229.79,-257.82 238,-258 326.48,-259.91 353.95,-264.55 435,-229 450.77,-222.08 467.06,-211.48 479.2,-202.79"/>
+<polygon fill="#59636e" stroke="#59636e" points="480.51,-204.43 484.13,-199.2 478.04,-201.03 480.51,-204.43"/>
+</g>
+<g id="node35" class="node">
+<title>lem:reduct</title>
+<g id="a_node35"><a xlink:href="r/lem~3a~reduct/index.html" xlink:title="Lemma 4.12">
+<path fill="none" stroke="#59636e" d="M315.67,-253C315.67,-253 245.33,-253 245.33,-253 241.67,-253 238,-249.33 238,-245.67 238,-245.67 238,-238.33 238,-238.33 238,-234.67 241.67,-231 245.33,-231 245.33,-231 315.67,-231 315.67,-231 319.33,-231 323,-234.67 323,-238.33 323,-238.33 323,-245.67 323,-245.67 323,-249.33 319.33,-253 315.67,-253"/>
+<text text-anchor="middle" x="280.5" y="-239.2" font-family="sans-serif" font-size="11.00">Lemma 4.12</text>
+</a>
+</g>
+</g>
+<g id="edge39" class="edge">
+<title>def:network&#45;&gt;lem:reduct</title>
+<path fill="none" stroke="#59636e" d="M212.69,-249.82C218.95,-249.09 225.4,-248.34 231.73,-247.6"/>
+<polygon fill="#59636e" stroke="#59636e" points="232.27,-249.65 237.99,-246.86 231.79,-245.47 232.27,-249.65"/>
+</g>
+<g id="edge17" class="edge">
+<title>lem:triangle&#45;&gt;lem:gate&#45;laws</title>
+<path fill="none" stroke="#59636e" d="M306.16,-199.99C321.62,-193.09 341.67,-184.13 358.18,-176.76"/>
+<polygon fill="#59636e" stroke="#59636e" points="359.46,-178.49 364.08,-174.13 357.74,-174.66 359.46,-178.49"/>
+</g>
+<g id="node22" class="node">
+<title>lem:guard</title>
+<g id="a_node22"><a xlink:href="r/lem~3a~guard/index.html" xlink:title="Lemma 3.10">
+<path fill="none" stroke="#59636e" d="M425.17,-224C425.17,-224 354.83,-224 354.83,-224 351.17,-224 347.5,-220.33 347.5,-216.67 347.5,-216.67 347.5,-209.33 347.5,-209.33 347.5,-205.67 351.17,-202 354.83,-202 354.83,-202 425.17,-202 425.17,-202 428.83,-202 432.5,-205.67 432.5,-209.33 432.5,-209.33 432.5,-216.67 432.5,-216.67 432.5,-220.33 428.83,-224 425.17,-224"/>
+<text text-anchor="middle" x="390" y="-210.2" font-family="sans-serif" font-size="11.00">Lemma 3.10</text>
+</a>
+</g>
+</g>
+<g id="edge21" class="edge">
+<title>lem:triangle&#45;&gt;lem:guard</title>
+<path fill="none" stroke="#59636e" d="M319.7,-211.71C326.68,-211.84 334.04,-211.98 341.26,-212.11"/>
+<polygon fill="#59636e" stroke="#59636e" points="341.23,-214.21 347.27,-212.22 341.31,-210.01 341.23,-214.21"/>
+</g>
+<g id="edge18" class="edge">
+<title>lem:gate&#45;laws&#45;&gt;lem:projection</title>
+<path fill="none" stroke="#59636e" d="M429.2,-171.88C437.28,-173.76 445.87,-175.76 454.16,-177.69"/>
+<polygon fill="#59636e" stroke="#59636e" points="454.1,-179.83 460.42,-179.14 455.05,-175.74 454.1,-179.83"/>
+</g>
+<g id="node23" class="node">
+<title>lem:reflection</title>
+<g id="a_node23"><a xlink:href="r/lem~3a~reflection/index.html" xlink:title="Lemma 3.11">
+<path fill="none" stroke="#59636e" d="M648.67,-223C648.67,-223 578.33,-223 578.33,-223 574.67,-223 571,-219.33 571,-215.67 571,-215.67 571,-208.33 571,-208.33 571,-204.67 574.67,-201 578.33,-201 578.33,-201 648.67,-201 648.67,-201 652.33,-201 656,-204.67 656,-208.33 656,-208.33 656,-215.67 656,-215.67 656,-219.33 652.33,-223 648.67,-223"/>
+<text text-anchor="middle" x="613.5" y="-209.2" font-family="sans-serif" font-size="11.00">Lemma 3.11</text>
+</a>
+</g>
+</g>
+<g id="edge22" class="edge">
+<title>lem:projection&#45;&gt;lem:reflection</title>
+<path fill="none" stroke="#59636e" d="M538.73,-196.19C547.17,-198 556.22,-199.94 564.98,-201.82"/>
+<polygon fill="#59636e" stroke="#59636e" points="564.68,-203.9 570.99,-203.11 565.57,-199.79 564.68,-203.9"/>
+</g>
+<g id="node30" class="node">
+<title>lem:encoder&#45;local</title>
+<g id="a_node30"><a xlink:href="r/lem~3a~encoder-local/index.html" xlink:title="Lemma 4.7">
+<path fill="none" stroke="#59636e" d="M645.17,-161C645.17,-161 581.83,-161 581.83,-161 578.17,-161 574.5,-157.33 574.5,-153.67 574.5,-153.67 574.5,-146.33 574.5,-146.33 574.5,-142.67 578.17,-139 581.83,-139 581.83,-139 645.17,-139 645.17,-139 648.83,-139 652.5,-142.67 652.5,-146.33 652.5,-146.33 652.5,-153.67 652.5,-153.67 652.5,-157.33 648.83,-161 645.17,-161"/>
+<text text-anchor="middle" x="613.5" y="-147.2" font-family="sans-serif" font-size="11.00">Lemma 4.7</text>
+</a>
+</g>
+</g>
+<g id="edge31" class="edge">
+<title>lem:projection&#45;&gt;lem:encoder&#45;local</title>
+<path fill="none" stroke="#59636e" d="M532.12,-176.94C542.29,-173.41 553.61,-169.51 564,-166 566.84,-165.04 569.78,-164.05 572.74,-163.06"/>
+<polygon fill="#59636e" stroke="#59636e" points="573.79,-164.93 578.82,-161.04 572.47,-160.94 573.79,-164.93"/>
+</g>
+<g id="edge23" class="edge">
+<title>lem:guard&#45;&gt;lem:reflection</title>
+<path fill="none" stroke="#59636e" d="M432.66,-212.81C470.13,-212.64 525.17,-212.39 564.48,-212.22"/>
+<polygon fill="#59636e" stroke="#59636e" points="564.66,-214.32 570.65,-212.19 564.64,-210.12 564.66,-214.32"/>
+</g>
+<g id="edge55" class="edge">
+<title>lem:reflection&#45;&gt;thm:equivalence</title>
+<path fill="none" stroke="#59636e" d="M656.02,-202.92C689.19,-195.47 736.78,-184.33 778,-173 788.02,-170.24 798.77,-167.03 808.78,-163.92"/>
+<polygon fill="#59636e" stroke="#59636e" points="809.47,-165.9 814.57,-162.1 808.22,-161.89 809.47,-165.9"/>
+</g>
+<g id="node24" class="node">
+<title>lem:path&#45;rule</title>
+<g id="a_node24"><a xlink:href="r/lem~3a~path-rule/index.html" xlink:title="Lemma 4.1">
+<path fill="none" stroke="#59636e" d="M199.17,-99C199.17,-99 135.83,-99 135.83,-99 132.17,-99 128.5,-95.33 128.5,-91.67 128.5,-91.67 128.5,-84.33 128.5,-84.33 128.5,-80.67 132.17,-77 135.83,-77 135.83,-77 199.17,-77 199.17,-77 202.83,-77 206.5,-80.67 206.5,-84.33 206.5,-84.33 206.5,-91.67 206.5,-91.67 206.5,-95.33 202.83,-99 199.17,-99"/>
+<text text-anchor="middle" x="167.5" y="-85.2" font-family="sans-serif" font-size="11.00">Lemma 4.1</text>
+</a>
+</g>
+</g>
+<g id="edge24" class="edge">
+<title>lem:path&#45;rule&#45;&gt;lem:w3</title>
+<path fill="none" stroke="#59636e" d="M206.7,-88C215.86,-88 225.71,-88 235.12,-88"/>
+<polygon fill="#59636e" stroke="#59636e" points="235.23,-90.1 241.23,-88 235.23,-85.9 235.23,-90.1"/>
+</g>
+<g id="node27" class="node">
+<title>def:gate&#45;colouring</title>
+<g id="a_node27"><a xlink:href="r/def~3a~gate-colouring/index.html" xlink:title="Definition 4.4">
+<path fill="none" stroke="#0b5cad" d="M427.67,-86C427.67,-86 352.33,-86 352.33,-86 348.67,-86 345,-82.33 345,-78.67 345,-78.67 345,-71.33 345,-71.33 345,-67.67 348.67,-64 352.33,-64 352.33,-64 427.67,-64 427.67,-64 431.33,-64 435,-67.67 435,-71.33 435,-71.33 435,-78.67 435,-78.67 435,-82.33 431.33,-86 427.67,-86"/>
+<text text-anchor="middle" x="390" y="-72.2" font-family="sans-serif" font-size="11.00">Definition 4.4</text>
+</a>
+</g>
+</g>
+<g id="edge28" class="edge">
+<title>lem:w3&#45;&gt;def:gate&#45;colouring</title>
+<path fill="none" stroke="#59636e" stroke-dasharray="5,2" d="M319.7,-83.38C325.77,-82.65 332.12,-81.88 338.42,-81.12"/>
+<polygon fill="#59636e" stroke="#59636e" points="338.98,-83.16 344.68,-80.36 338.47,-79 338.98,-83.16"/>
+</g>
+<g id="node28" class="node">
+<title>lem:gate&#45;canonical</title>
+<g id="a_node28"><a xlink:href="r/lem~3a~gate-canonical/index.html" xlink:title="Lemma 4.5">
+<path fill="none" stroke="#59636e" d="M531.17,-136C531.17,-136 467.83,-136 467.83,-136 464.17,-136 460.5,-132.33 460.5,-128.67 460.5,-128.67 460.5,-121.33 460.5,-121.33 460.5,-117.67 464.17,-114 467.83,-114 467.83,-114 531.17,-114 531.17,-114 534.83,-114 538.5,-117.67 538.5,-121.33 538.5,-121.33 538.5,-128.67 538.5,-128.67 538.5,-132.33 534.83,-136 531.17,-136"/>
+<text text-anchor="middle" x="499.5" y="-122.2" font-family="sans-serif" font-size="11.00">Lemma 4.5</text>
+</a>
+</g>
+</g>
+<g id="edge29" class="edge">
+<title>lem:w3&#45;&gt;lem:gate&#45;canonical</title>
+<path fill="none" stroke="#59636e" d="M314.51,-99.06C324.24,-102 334.97,-104.93 345,-107 381.46,-114.53 423.49,-119.19 454.34,-121.87"/>
+<polygon fill="#59636e" stroke="#59636e" points="454.2,-123.97 460.36,-122.38 454.56,-119.78 454.2,-123.97"/>
+</g>
+<g id="node29" class="node">
+<title>def:encoder</title>
+<g id="a_node29"><a xlink:href="r/def~3a~encoder/index.html" xlink:title="Definition 4.6">
+<path fill="none" stroke="#0b5cad" d="M427.67,-36C427.67,-36 352.33,-36 352.33,-36 348.67,-36 345,-32.33 345,-28.67 345,-28.67 345,-21.33 345,-21.33 345,-17.67 348.67,-14 352.33,-14 352.33,-14 427.67,-14 427.67,-14 431.33,-14 435,-17.67 435,-21.33 435,-21.33 435,-28.67 435,-28.67 435,-32.33 431.33,-36 427.67,-36"/>
+<text text-anchor="middle" x="390" y="-22.2" font-family="sans-serif" font-size="11.00">Definition 4.6</text>
+</a>
+</g>
+</g>
+<g id="edge30" class="edge">
+<title>lem:w3&#45;&gt;def:encoder</title>
+<path fill="none" stroke="#59636e" stroke-dasharray="5,2" d="M295.51,-76.65C307.99,-66.9 327,-52.89 345,-43 347.66,-41.54 350.47,-40.12 353.32,-38.77"/>
+<polygon fill="#59636e" stroke="#59636e" points="354.62,-40.49 359.22,-36.1 352.89,-36.67 354.62,-40.49"/>
+</g>
+<g id="edge32" class="edge">
+<title>lem:w3&#45;&gt;lem:encoder&#45;local</title>
+<path fill="none" stroke="#59636e" d="M299.18,-99.09C311.56,-106.38 328.74,-115.55 345,-121 420.48,-146.32 514.02,-150.78 568.12,-150.93"/>
+<polygon fill="#59636e" stroke="#59636e" points="568.2,-153.03 574.2,-150.93 568.19,-148.83 568.2,-153.03"/>
+</g>
+<g id="node31" class="node">
+<title>lem:direct&#45;gates</title>
+<g id="a_node31"><a xlink:href="r/lem~3a~direct-gates/index.html" xlink:title="Lemma 4.8">
+<path fill="none" stroke="#59636e" d="M531.17,-86C531.17,-86 467.83,-86 467.83,-86 464.17,-86 460.5,-82.33 460.5,-78.67 460.5,-78.67 460.5,-71.33 460.5,-71.33 460.5,-67.67 464.17,-64 467.83,-64 467.83,-64 531.17,-64 531.17,-64 534.83,-64 538.5,-67.67 538.5,-71.33 538.5,-71.33 538.5,-78.67 538.5,-78.67 538.5,-82.33 534.83,-86 531.17,-86"/>
+<text text-anchor="middle" x="499.5" y="-72.2" font-family="sans-serif" font-size="11.00">Lemma 4.8</text>
+</a>
+</g>
+</g>
+<g id="edge34" class="edge">
+<title>lem:w3&#45;&gt;lem:direct&#45;gates</title>
+<path fill="none" stroke="#59636e" d="M300.21,-76.87C312.48,-70.24 329.13,-62.45 345,-59 384.09,-50.5 395.3,-54.08 435,-59 441.56,-59.81 448.43,-61.09 455.11,-62.56"/>
+<polygon fill="#59636e" stroke="#59636e" points="454.86,-64.66 461.18,-63.97 455.81,-60.57 454.86,-64.66"/>
+</g>
+<g id="node32" class="node">
+<title>thm:simulation&#45;three</title>
+<g id="a_node32"><a xlink:href="r/thm~3a~simulation-three/index.html" xlink:title="Theorem 4.9">
+<path fill="none" stroke="#1f2328" d="M649.17,-130C649.17,-130 577.83,-130 577.83,-130 574.17,-130 570.5,-126.33 570.5,-122.67 570.5,-122.67 570.5,-115.33 570.5,-115.33 570.5,-111.67 574.17,-108 577.83,-108 577.83,-108 649.17,-108 649.17,-108 652.83,-108 656.5,-111.67 656.5,-115.33 656.5,-115.33 656.5,-122.67 656.5,-122.67 656.5,-126.33 652.83,-130 649.17,-130"/>
+<text text-anchor="middle" x="613.5" y="-116.2" font-family="sans-serif" font-size="11.00">Theorem 4.9</text>
+</a>
+</g>
+</g>
+<g id="edge37" class="edge">
+<title>lem:w3&#45;&gt;thm:simulation&#45;three</title>
+<path fill="none" stroke="#59636e" d="M319.51,-90.7C370.29,-94.42 463.02,-101.63 542,-110 549.19,-110.76 556.78,-111.65 564.21,-112.56"/>
+<polygon fill="#59636e" stroke="#59636e" points="564.2,-114.67 570.41,-113.33 564.71,-110.5 564.2,-114.67"/>
+</g>
+<g id="edge26" class="edge">
+<title>lem:reversal&#45;&gt;lem:w3</title>
+<path fill="none" stroke="#59636e" d="M206.7,-108.33C215.94,-105.75 225.9,-102.97 235.39,-100.32"/>
+<polygon fill="#59636e" stroke="#59636e" points="236.02,-102.32 241.23,-98.69 234.89,-98.28 236.02,-102.32"/>
+</g>
+<g id="edge35" class="edge">
+<title>def:gate&#45;colouring&#45;&gt;lem:direct&#45;gates</title>
+<path fill="none" stroke="#59636e" d="M435.03,-75C441.3,-75 447.74,-75 454.01,-75"/>
+<polygon fill="#59636e" stroke="#59636e" points="454.21,-77.1 460.21,-75 454.21,-72.9 454.21,-77.1"/>
+</g>
+<g id="edge33" class="edge">
+<title>lem:gate&#45;canonical&#45;&gt;lem:encoder&#45;local</title>
+<path fill="none" stroke="#59636e" d="M538.73,-133.53C548.28,-135.67 558.6,-137.97 568.41,-140.16"/>
+<polygon fill="#59636e" stroke="#59636e" points="568.13,-142.25 574.44,-141.5 569.04,-138.15 568.13,-142.25"/>
+</g>
+<g id="node37" class="node">
+<title>thm:simulation</title>
+<g id="a_node37"><a xlink:href="r/thm~3a~simulation/index.html" xlink:title="Theorem 4.14">
+<path fill="none" stroke="#1f2328" d="M770.67,-168C770.67,-168 692.33,-168 692.33,-168 688.67,-168 685,-164.33 685,-160.67 685,-160.67 685,-153.33 685,-153.33 685,-149.67 688.67,-146 692.33,-146 692.33,-146 770.67,-146 770.67,-146 774.33,-146 778,-149.67 778,-153.33 778,-153.33 778,-160.67 778,-160.67 778,-164.33 774.33,-168 770.67,-168"/>
+<text text-anchor="middle" x="731.5" y="-154.2" font-family="sans-serif" font-size="11.00">Theorem 4.14</text>
+</a>
+</g>
+</g>
+<g id="edge43" class="edge">
+<title>lem:encoder&#45;local&#45;&gt;thm:simulation</title>
+<path fill="none" stroke="#59636e" d="M652.8,-152.31C661.17,-152.82 670.15,-153.36 678.94,-153.89"/>
+<polygon fill="#59636e" stroke="#59636e" points="678.86,-155.99 684.98,-154.25 679.12,-151.8 678.86,-155.99"/>
+</g>
+<g id="edge36" class="edge">
+<title>lem:direct&#45;gates&#45;&gt;thm:simulation&#45;three</title>
+<path fill="none" stroke="#59636e" d="M526.43,-86.16C531.6,-88.41 536.98,-90.77 542,-93 551.82,-97.36 554,-99.09 564,-103 566.42,-103.94 568.91,-104.88 571.44,-105.8"/>
+<polygon fill="#59636e" stroke="#59636e" points="571.01,-107.88 577.37,-107.91 572.42,-103.92 571.01,-107.88"/>
+</g>
+<g id="edge40" class="edge">
+<title>thm:simulation&#45;three&#45;&gt;thm:simulation</title>
+<path fill="none" stroke="#59636e" d="M648.36,-130.09C661.71,-134.46 677.12,-139.51 690.97,-144.05"/>
+<polygon fill="#59636e" stroke="#59636e" points="690.44,-146.09 696.79,-145.96 691.75,-142.1 690.44,-146.09"/>
+</g>
+<g id="node33" class="node">
+<title>def:added&#45;colours</title>
+<g id="a_node33"><a xlink:href="r/def~3a~added-colours/index.html" xlink:title="Definition 4.10">
+<path fill="none" stroke="#0b5cad" d="M208.67,-235C208.67,-235 126.33,-235 126.33,-235 122.67,-235 119,-231.33 119,-227.67 119,-227.67 119,-220.33 119,-220.33 119,-216.67 122.67,-213 126.33,-213 126.33,-213 208.67,-213 208.67,-213 212.33,-213 216,-216.67 216,-220.33 216,-220.33 216,-227.67 216,-227.67 216,-231.33 212.33,-235 208.67,-235"/>
+<text text-anchor="middle" x="167.5" y="-221.2" font-family="sans-serif" font-size="11.00">Definition 4.10</text>
+</a>
+</g>
+</g>
+<g id="edge38" class="edge">
+<title>def:added&#45;colours&#45;&gt;lem:reduct</title>
+<path fill="none" stroke="#59636e" d="M216.22,-231.74C221.37,-232.57 226.61,-233.42 231.77,-234.26"/>
+<polygon fill="#59636e" stroke="#59636e" points="231.5,-236.34 237.76,-235.23 232.18,-232.2 231.5,-236.34"/>
+</g>
+<g id="node34" class="node">
+<title>def:digon</title>
+<g id="a_node34"><a xlink:href="r/def~3a~digon/index.html" xlink:title="Definition 4.11">
+<path fill="none" stroke="#0b5cad" d="M89.67,-310C89.67,-310 7.33,-310 7.33,-310 3.67,-310 0,-306.33 0,-302.67 0,-302.67 0,-295.33 0,-295.33 0,-291.67 3.67,-288 7.33,-288 7.33,-288 89.67,-288 89.67,-288 93.33,-288 97,-291.67 97,-295.33 97,-295.33 97,-302.67 97,-302.67 97,-306.33 93.33,-310 89.67,-310"/>
+<text text-anchor="middle" x="48.5" y="-296.2" font-family="sans-serif" font-size="11.00">Definition 4.11</text>
+</a>
+</g>
+</g>
+<g id="edge42" class="edge">
+<title>lem:reduct&#45;&gt;thm:simulation</title>
+<path fill="none" stroke="#59636e" d="M323.14,-244.37C409.16,-248.65 603.41,-254.87 663,-228 688.35,-216.57 708.86,-190.77 720.36,-173.63"/>
+<polygon fill="#59636e" stroke="#59636e" points="722.4,-174.35 723.91,-168.18 718.88,-172.06 722.4,-174.35"/>
+</g>
+<g id="node36" class="node">
+<title>lem:digon</title>
+<g id="a_node36"><a xlink:href="r/lem~3a~digon/index.html" xlink:title="Lemma 4.13">
+<path fill="none" stroke="#59636e" d="M648.67,-192C648.67,-192 578.33,-192 578.33,-192 574.67,-192 571,-188.33 571,-184.67 571,-184.67 571,-177.33 571,-177.33 571,-173.67 574.67,-170 578.33,-170 578.33,-170 648.67,-170 648.67,-170 652.33,-170 656,-173.67 656,-177.33 656,-177.33 656,-184.67 656,-184.67 656,-188.33 652.33,-192 648.67,-192"/>
+<text text-anchor="middle" x="613.5" y="-178.2" font-family="sans-serif" font-size="11.00">Lemma 4.13</text>
+</a>
+</g>
+</g>
+<g id="edge41" class="edge">
+<title>lem:digon&#45;&gt;thm:simulation</title>
+<path fill="none" stroke="#59636e" d="M656.05,-172.4C663.36,-170.89 671.06,-169.3 678.61,-167.74"/>
+<polygon fill="#59636e" stroke="#59636e" points="679.46,-169.7 684.91,-166.43 678.61,-165.59 679.46,-169.7"/>
+</g>
+<g id="edge51" class="edge">
+<title>thm:simulation&#45;&gt;thm:equivalence</title>
+<path fill="none" stroke="#59636e" d="M778.01,-154.65C785.25,-154.27 792.77,-153.88 800.07,-153.51"/>
+<polygon fill="#59636e" stroke="#59636e" points="800.26,-155.6 806.15,-153.19 800.05,-151.4 800.26,-155.6"/>
+</g>
+<g id="node38" class="node">
+<title>lem:closed&#45;set</title>
+<g id="a_node38"><a xlink:href="r/lem~3a~closed-set/index.html" xlink:title="Lemma 5.1">
+<path fill="none" stroke="#59636e" d="M645.17,-68C645.17,-68 581.83,-68 581.83,-68 578.17,-68 574.5,-64.33 574.5,-60.67 574.5,-60.67 574.5,-53.33 574.5,-53.33 574.5,-49.67 578.17,-46 581.83,-46 581.83,-46 645.17,-46 645.17,-46 648.83,-46 652.5,-49.67 652.5,-53.33 652.5,-53.33 652.5,-60.67 652.5,-60.67 652.5,-64.33 648.83,-68 645.17,-68"/>
+<text text-anchor="middle" x="613.5" y="-54.2" font-family="sans-serif" font-size="11.00">Lemma 5.1</text>
+</a>
+</g>
+</g>
+<g id="node40" class="node">
+<title>lem:diagonal&#45;closure</title>
+<g id="a_node40"><a xlink:href="r/lem~3a~diagonal-closure/index.html" xlink:title="Lemma 5.3">
+<path fill="none" stroke="#59636e" d="M763.17,-99C763.17,-99 699.83,-99 699.83,-99 696.17,-99 692.5,-95.33 692.5,-91.67 692.5,-91.67 692.5,-84.33 692.5,-84.33 692.5,-80.67 696.17,-77 699.83,-77 699.83,-77 763.17,-77 763.17,-77 766.83,-77 770.5,-80.67 770.5,-84.33 770.5,-84.33 770.5,-91.67 770.5,-91.67 770.5,-95.33 766.83,-99 763.17,-99"/>
+<text text-anchor="middle" x="731.5" y="-85.2" font-family="sans-serif" font-size="11.00">Lemma 5.3</text>
+</a>
+</g>
+</g>
+<g id="edge44" class="edge">
+<title>lem:closed&#45;set&#45;&gt;lem:diagonal&#45;closure</title>
+<path fill="none" stroke="#59636e" d="M652.8,-67.24C663.5,-70.09 675.2,-73.22 686.2,-76.16"/>
+<polygon fill="#59636e" stroke="#59636e" points="685.9,-78.25 692.24,-77.77 686.98,-74.2 685.9,-78.25"/>
+</g>
+<g id="edge46" class="edge">
+<title>lem:closed&#45;set&#45;&gt;lem:blocks</title>
+<path fill="none" stroke="#59636e" d="M652.8,-57C663.5,-57 675.2,-57 686.2,-57"/>
+<polygon fill="#59636e" stroke="#59636e" points="686.24,-59.1 692.24,-57 686.24,-54.9 686.24,-59.1"/>
+</g>
+<g id="node39" class="node">
+<title>lem:closure&#45;graph</title>
+<g id="a_node39"><a xlink:href="r/lem~3a~closure-graph/index.html" xlink:title="Lemma 5.2">
+<path fill="none" stroke="#59636e" d="M645.17,-99C645.17,-99 581.83,-99 581.83,-99 578.17,-99 574.5,-95.33 574.5,-91.67 574.5,-91.67 574.5,-84.33 574.5,-84.33 574.5,-80.67 578.17,-77 581.83,-77 581.83,-77 645.17,-77 645.17,-77 648.83,-77 652.5,-80.67 652.5,-84.33 652.5,-84.33 652.5,-91.67 652.5,-91.67 652.5,-95.33 648.83,-99 645.17,-99"/>
+<text text-anchor="middle" x="613.5" y="-85.2" font-family="sans-serif" font-size="11.00">Lemma 5.2</text>
+</a>
+</g>
+</g>
+<g id="edge45" class="edge">
+<title>lem:closure&#45;graph&#45;&gt;lem:diagonal&#45;closure</title>
+<path fill="none" stroke="#59636e" d="M652.8,-88C663.5,-88 675.2,-88 686.2,-88"/>
+<polygon fill="#59636e" stroke="#59636e" points="686.24,-90.1 692.24,-88 686.24,-85.9 686.24,-90.1"/>
+</g>
+<g id="edge48" class="edge">
+<title>lem:closure&#45;graph&#45;&gt;lem:connected</title>
+<path fill="none" stroke="#59636e" d="M652.78,-96.92C663.19,-99.13 674.49,-101.34 685,-103 725.2,-109.35 771.36,-113.9 804.36,-116.69"/>
+<polygon fill="#59636e" stroke="#59636e" points="804.21,-118.78 810.36,-117.19 804.55,-114.6 804.21,-118.78"/>
+</g>
+<g id="edge54" class="edge">
+<title>lem:closure&#45;graph&#45;&gt;thm:equivalence</title>
+<path fill="none" stroke="#59636e" d="M652.67,-98.87C656.21,-100.16 659.7,-101.54 663,-103 673.38,-107.6 674.42,-111.87 685,-116 722.42,-130.61 767.16,-139.65 800.37,-144.88"/>
+<polygon fill="#59636e" stroke="#59636e" points="800.19,-146.97 806.44,-145.81 800.83,-142.82 800.19,-146.97"/>
+</g>
+<g id="edge52" class="edge">
+<title>lem:diagonal&#45;closure&#45;&gt;thm:equivalence</title>
+<path fill="none" stroke="#59636e" d="M745.98,-99.15C759.1,-109.57 779.95,-124.98 800,-135 801.78,-135.89 803.63,-136.75 805.51,-137.57"/>
+<polygon fill="#59636e" stroke="#59636e" points="804.9,-139.59 811.24,-139.94 806.5,-135.71 804.9,-139.59"/>
+</g>
+<g id="edge49" class="edge">
+<title>lem:blocks&#45;&gt;lem:connected</title>
+<path fill="none" stroke="#59636e" d="M770.7,-67.45C773.27,-68.79 775.74,-70.3 778,-72 791.81,-82.36 786.19,-93.64 800,-104 801.46,-105.1 803,-106.12 804.6,-107.08"/>
+<polygon fill="#59636e" stroke="#59636e" points="803.94,-109.11 810.23,-110.07 805.92,-105.4 803.94,-109.11"/>
+</g>
+<g id="edge53" class="edge">
+<title>lem:blocks&#45;&gt;thm:equivalence</title>
+<path fill="none" stroke="#59636e" d="M770.82,-66.54C773.43,-68.1 775.86,-69.9 778,-72 799.15,-92.79 778.85,-114.21 800,-135 800.47,-135.47 800.96,-135.92 801.46,-136.36"/>
+<polygon fill="#59636e" stroke="#59636e" points="800.22,-138.05 806.28,-139.97 802.74,-134.69 800.22,-138.05"/>
+</g>
+<g id="edge5" class="edge">
+<title>lem:connected&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M888.76,-120C897.29,-120 906.44,-120 915.32,-120"/>
+<polygon fill="#59636e" stroke="#59636e" points="915.4,-122.1 921.4,-120 915.4,-117.9 915.4,-122.1"/>
+</g>
+<g id="edge6" class="edge">
+<title>thm:equivalence&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M890.66,-139.98C899.21,-137.64 908.32,-135.14 917.08,-132.73"/>
+<polygon fill="#59636e" stroke="#59636e" points="917.86,-134.7 923.09,-131.09 916.75,-130.65 917.86,-134.7"/>
+</g>
+<g id="edge59" class="edge">
+<title>thm:equivalence&#45;&gt;cor:edge&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M875.58,-162.1C892.4,-169.54 914.68,-179.4 932.6,-187.33"/>
+<polygon fill="#59636e" stroke="#59636e" points="932.16,-189.43 938.49,-189.93 933.85,-185.59 932.16,-189.43"/>
+</g>
+<g id="node44" class="node">
+<title>prop:size</title>
+<g id="a_node44"><a xlink:href="r/prop~3a~size/index.html" xlink:title="Proposition 5.7">
+<path fill="none" stroke="#59636e" d="M891.67,-212C891.67,-212 807.33,-212 807.33,-212 803.67,-212 800,-208.33 800,-204.67 800,-204.67 800,-197.33 800,-197.33 800,-193.67 803.67,-190 807.33,-190 807.33,-190 891.67,-190 891.67,-190 895.33,-190 899,-193.67 899,-197.33 899,-197.33 899,-204.67 899,-204.67 899,-208.33 895.33,-212 891.67,-212"/>
+<text text-anchor="middle" x="849.5" y="-198.2" font-family="sans-serif" font-size="11.00">Proposition 5.7</text>
+</a>
+</g>
+</g>
+<g id="edge4" class="edge">
+<title>prop:size&#45;&gt;thm:main</title>
+<path fill="none" stroke="#59636e" d="M885.78,-189.91C890.38,-187.9 894.9,-185.59 899,-183 919.26,-170.17 938.37,-150.14 950.45,-136.11"/>
+<polygon fill="#59636e" stroke="#59636e" points="952.3,-137.18 954.57,-131.25 949.09,-134.47 952.3,-137.18"/>
+</g>
+<g id="edge60" class="edge">
+<title>prop:size&#45;&gt;cor:edge&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M899.08,-201C904.24,-201 909.49,-201 914.65,-201"/>
+<polygon fill="#59636e" stroke="#59636e" points="914.66,-203.1 920.66,-201 914.66,-198.9 914.66,-203.1"/>
+</g>
+<g id="edge63" class="edge">
+<title>cor:edge&#45;equivalence&#45;&gt;cor:source&#45;equivalence</title>
+<path fill="none" stroke="#59636e" d="M973.9,-189.78C992.73,-164.61 1038.39,-103.58 1060.33,-74.26"/>
+<polygon fill="#59636e" stroke="#59636e" points="1062.23,-75.23 1064.14,-69.17 1058.87,-72.71 1062.23,-75.23"/>
+</g>
+</g>
+</svg></div><details><summary>The 63 arrows as a list</summary><ul><li><a href="r/prop~3a~membership/index.html">Proposition 2.2</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~transfer/index.html">Lemma 2.3</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/cor~3a~tait-source/index.html">Corollary 2.9</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/prop~3a~size/index.html">Proposition 5.7</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~connected/index.html">Lemma 5.5</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~line-graphs/index.html">Lemma 2.4</a> → <a href="r/thm~3a~main/index.html">Theorem 1.1</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~q-core/index.html">Lemma 2.10</a> → <a href="r/prop~3a~tait-source/index.html">Proposition 2.8</a> <span class="note">(proof)</span></li><li><a href="r/prop~3a~source/index.html">Proposition 2.6</a> → <a href="r/cor~3a~tait-source/index.html">Corollary 2.9</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~protected-endpoint-completion/index.html">Lemma 2.7</a> → <a href="r/cor~3a~tait-source/index.html">Corollary 2.9</a> <span class="note">(proof)</span></li><li><a href="r/prop~3a~tait-source/index.html">Proposition 2.8</a> → <a href="r/cor~3a~tait-source/index.html">Corollary 2.9</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~inverting/index.html">Lemma 3.2</a> → <a href="r/lem~3a~negator-law/index.html">Lemma 3.4</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~parity/index.html">Lemma 2.5</a> → <a href="r/lem~3a~negator-law/index.html">Lemma 3.4</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~negator-law/index.html">Lemma 3.4</a> → <a href="r/lem~3a~triangle/index.html">Lemma 3.7</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~network/index.html">Definition 3.6</a> → <a href="r/lem~3a~triangle/index.html">Lemma 3.7</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~negator-law/index.html">Lemma 3.4</a> → <a href="r/lem~3a~gate-laws/index.html">Lemma 3.8</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~triangle/index.html">Lemma 3.7</a> → <a href="r/lem~3a~gate-laws/index.html">Lemma 3.8</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~gate-laws/index.html">Lemma 3.8</a> → <a href="r/lem~3a~projection/index.html">Lemma 3.9</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~network/index.html">Definition 3.6</a> → <a href="r/lem~3a~projection/index.html">Lemma 3.9</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~negator-law/index.html">Lemma 3.4</a> → <a href="r/lem~3a~projection/index.html">Lemma 3.9</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~triangle/index.html">Lemma 3.7</a> → <a href="r/lem~3a~guard/index.html">Lemma 3.10</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~projection/index.html">Lemma 3.9</a> → <a href="r/lem~3a~reflection/index.html">Lemma 3.11</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~guard/index.html">Lemma 3.10</a> → <a href="r/lem~3a~reflection/index.html">Lemma 3.11</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~path-rule/index.html">Lemma 4.1</a> → <a href="r/lem~3a~w3/index.html">Lemma 4.2</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~inverting/index.html">Definition 3.1</a> → <a href="r/lem~3a~w3/index.html">Lemma 4.2</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~reversal/index.html">Lemma 4.3</a> → <a href="r/lem~3a~w3/index.html">Lemma 4.2</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~inverting/index.html">Definition 3.1</a> → <a href="r/lem~3a~reversal/index.html">Lemma 4.3</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~w3/index.html">Lemma 4.2</a> → <a href="r/def~3a~gate-colouring/index.html">Definition 4.4</a> <span class="note">(statement)</span></li><li><a href="r/lem~3a~w3/index.html">Lemma 4.2</a> → <a href="r/lem~3a~gate-canonical/index.html">Lemma 4.5</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~w3/index.html">Lemma 4.2</a> → <a href="r/def~3a~encoder/index.html">Definition 4.6</a> <span class="note">(statement)</span></li><li><a href="r/lem~3a~projection/index.html">Lemma 3.9</a> → <a href="r/lem~3a~encoder-local/index.html">Lemma 4.7</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~w3/index.html">Lemma 4.2</a> → <a href="r/lem~3a~encoder-local/index.html">Lemma 4.7</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~gate-canonical/index.html">Lemma 4.5</a> → <a href="r/lem~3a~encoder-local/index.html">Lemma 4.7</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~w3/index.html">Lemma 4.2</a> → <a href="r/lem~3a~direct-gates/index.html">Lemma 4.8</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~gate-colouring/index.html">Definition 4.4</a> → <a href="r/lem~3a~direct-gates/index.html">Lemma 4.8</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~direct-gates/index.html">Lemma 4.8</a> → <a href="r/thm~3a~simulation-three/index.html">Theorem 4.9</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~w3/index.html">Lemma 4.2</a> → <a href="r/thm~3a~simulation-three/index.html">Theorem 4.9</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~added-colours/index.html">Definition 4.10</a> → <a href="r/lem~3a~reduct/index.html">Lemma 4.12</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~network/index.html">Definition 3.6</a> → <a href="r/lem~3a~reduct/index.html">Lemma 4.12</a> <span class="note">(proof)</span></li><li><a href="r/thm~3a~simulation-three/index.html">Theorem 4.9</a> → <a href="r/thm~3a~simulation/index.html">Theorem 4.14</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~digon/index.html">Lemma 4.13</a> → <a href="r/thm~3a~simulation/index.html">Theorem 4.14</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~reduct/index.html">Lemma 4.12</a> → <a href="r/thm~3a~simulation/index.html">Theorem 4.14</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~encoder-local/index.html">Lemma 4.7</a> → <a href="r/thm~3a~simulation/index.html">Theorem 4.14</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~closed-set/index.html">Lemma 5.1</a> → <a href="r/lem~3a~diagonal-closure/index.html">Lemma 5.3</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~closure-graph/index.html">Lemma 5.2</a> → <a href="r/lem~3a~diagonal-closure/index.html">Lemma 5.3</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~closed-set/index.html">Lemma 5.1</a> → <a href="r/lem~3a~blocks/index.html">Lemma 5.4</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~parity/index.html">Lemma 2.5</a> → <a href="r/lem~3a~blocks/index.html">Lemma 5.4</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~closure-graph/index.html">Lemma 5.2</a> → <a href="r/lem~3a~connected/index.html">Lemma 5.5</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~blocks/index.html">Lemma 5.4</a> → <a href="r/lem~3a~connected/index.html">Lemma 5.5</a> <span class="note">(proof)</span></li><li><a href="r/def~3a~gates/index.html">Definition 3.5</a> → <a href="r/lem~3a~connected/index.html">Lemma 5.5</a> <span class="note">(proof)</span></li><li><a href="r/thm~3a~simulation/index.html">Theorem 4.14</a> → <a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~diagonal-closure/index.html">Lemma 5.3</a> → <a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~blocks/index.html">Lemma 5.4</a> → <a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~closure-graph/index.html">Lemma 5.2</a> → <a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~reflection/index.html">Lemma 3.11</a> → <a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> <span class="note">(proof)</span></li><li><a href="r/cor~3a~tait-source/index.html">Corollary 2.9</a> → <a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> <span class="note">(statement)</span></li><li><a href="r/lem~3a~protected-endpoint-completion/index.html">Lemma 2.7</a> → <a href="r/cor~3a~edge-equivalence/index.html">Corollary 5.8</a> <span class="note">(proof)</span></li><li><a href="r/prop~3a~tait-source/index.html">Proposition 2.8</a> → <a href="r/cor~3a~edge-equivalence/index.html">Corollary 5.8</a> <span class="note">(proof)</span></li><li><a href="r/thm~3a~equivalence/index.html">Theorem 5.6</a> → <a href="r/cor~3a~edge-equivalence/index.html">Corollary 5.8</a> <span class="note">(proof)</span></li><li><a href="r/prop~3a~size/index.html">Proposition 5.7</a> → <a href="r/cor~3a~edge-equivalence/index.html">Corollary 5.8</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~line-graphs/index.html">Lemma 2.4</a> → <a href="r/cor~3a~source-equivalence/index.html">Corollary 5.9</a> <span class="note">(proof)</span></li><li><a href="r/lem~3a~transfer/index.html">Lemma 2.3</a> → <a href="r/cor~3a~source-equivalence/index.html">Corollary 5.9</a> <span class="note">(proof)</span></li><li><a href="r/cor~3a~edge-equivalence/index.html">Corollary 5.8</a> → <a href="r/cor~3a~source-equivalence/index.html">Corollary 5.9</a> <span class="note">(proof)</span></li></ul></details></figure>
+<section class="map-section"><h2>1 Introduction</h2><ol class="map"><li><a class="result env-theorem" href="r/thm~3a~main/index.html">Theorem 1.1 <span class="badge lean">Lean</span></a></li></ol></section>
+<section class="map-section"><h2>2 Preliminaries</h2><ol class="map"><li><a class="result env-definition" href="r/def~3a~problem/index.html">Definition 2.1 <span class="result-title">(<span class="nodecor"><span class="smallcaps">Kempe Reachability</span></span>)</span> <span class="badge lean">Lean</span></a></li><li><a class="result env-proposition" href="r/prop~3a~membership/index.html">Proposition 2.2 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~transfer/index.html">Lemma 2.3 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~line-graphs/index.html">Lemma 2.4 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~parity/index.html">Lemma 2.5 <span class="result-title">(Parity Lemma)</span> <span class="badge lean">Lean</span></a></li><li><a class="result env-proposition" href="r/prop~3a~source/index.html">Proposition 2.6</a></li><li><a class="result env-lemma" href="r/lem~3a~protected-endpoint-completion/index.html">Lemma 2.7 <span class="badge lean">Lean</span></a></li><li><a class="result env-proposition" href="r/prop~3a~tait-source/index.html">Proposition 2.8 <span class="badge lean">Lean</span></a></li><li><a class="result env-corollary" href="r/cor~3a~tait-source/index.html">Corollary 2.9</a></li><li><a class="result env-lemma" href="r/lem~3a~q-core/index.html">Lemma 2.10 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~free-parity/index.html">Lemma 2.11 <span class="badge lean">Lean</span></a></li></ol></section>
+<section class="map-section"><h2>3 The Construction and Its Projection</h2><ol class="map"><li><a class="result env-definition" href="r/def~3a~inverting/index.html">Definition 3.1 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~inverting/index.html">Lemma 3.2 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~negator/index.html">Definition 3.3 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~negator-law/index.html">Lemma 3.4 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~gates/index.html">Definition 3.5 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~network/index.html">Definition 3.6 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~triangle/index.html">Lemma 3.7 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~gate-laws/index.html">Lemma 3.8 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~projection/index.html">Lemma 3.9 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~guard/index.html">Lemma 3.10 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~reflection/index.html">Lemma 3.11 <span class="badge lean">Lean</span></a></li></ol></section>
+<section class="map-section"><h2>4 Simulation of Legal Reversals</h2><ol class="map"><li><a class="result env-lemma" href="r/lem~3a~path-rule/index.html">Lemma 4.1 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~w3/index.html">Lemma 4.2 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~reversal/index.html">Lemma 4.3 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~gate-colouring/index.html">Definition 4.4 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~gate-canonical/index.html">Lemma 4.5 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~encoder/index.html">Definition 4.6 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~encoder-local/index.html">Lemma 4.7 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~direct-gates/index.html">Lemma 4.8 <span class="badge lean">Lean</span></a></li><li><a class="result env-theorem" href="r/thm~3a~simulation-three/index.html">Theorem 4.9 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~added-colours/index.html">Definition 4.10 <span class="badge lean">Lean</span></a></li><li><a class="result env-definition" href="r/def~3a~digon/index.html">Definition 4.11 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~reduct/index.html">Lemma 4.12 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~digon/index.html">Lemma 4.13 <span class="badge lean">Lean</span></a></li><li><a class="result env-theorem" href="r/thm~3a~simulation/index.html">Theorem 4.14 <span class="badge lean">Lean</span></a></li></ol></section>
+<section class="map-section"><h2>5 Proof of <a href="../visual/r/thm~3a~main/index.html">Theorem 1.1</a></h2><ol class="map"><li><a class="result env-lemma" href="r/lem~3a~closed-set/index.html">Lemma 5.1 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~closure-graph/index.html">Lemma 5.2 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~diagonal-closure/index.html">Lemma 5.3 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~blocks/index.html">Lemma 5.4 <span class="badge lean">Lean</span></a></li><li><a class="result env-lemma" href="r/lem~3a~connected/index.html">Lemma 5.5 <span class="badge lean">Lean</span></a></li><li><a class="result env-theorem" href="r/thm~3a~equivalence/index.html">Theorem 5.6 <span class="badge lean">Lean</span></a></li><li><a class="result env-proposition" href="r/prop~3a~size/index.html">Proposition 5.7 <span class="badge lean">Lean</span></a></li><li><a class="result env-corollary" href="r/cor~3a~edge-equivalence/index.html">Corollary 5.8 <span class="badge lean">Lean</span></a></li><li><a class="result env-corollary" href="r/cor~3a~source-equivalence/index.html">Corollary 5.9 <span class="badge lean">Lean</span></a></li></ol></section>
+</main>
+<footer><p>The <a href="../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

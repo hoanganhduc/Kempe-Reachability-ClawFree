@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Kempe.edgeKempeEquivalent_of_isClosed · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Kempe.edgeKempeEquivalent_of_isClosed</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Kempe</code></p>
+<p><code>lem:closed-set</code> for the edge-Kempe changes of a simple graph: if <code>W</code> is a finite closed set
+of <code>φ</code> and <code>ψ</code> exchanges <code>a</code> and <code>b</code> on <code>W</code>, then <code>ψ</code> is obtained from <code>φ</code> by a sequence of
+edge-Kempe changes.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:closed-set` for the edge-Kempe changes of a simple graph: if `W` is a finite closed set</span></span>
+<span class="line"><span class="sh5">of `φ` and `ψ` exchanges `a` and `b` on `W`, then `ψ` is obtained from `φ` by a sequence of</span></span>
+<span class="line"><span class="sh5">edge-Kempe changes. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> edgeKempeEquivalent_of_isClosed</span><span class="sh3"> {φ : EdgeColouring G k} {a b : Fin k}</span></span>
+<span class="line"><span class="sh3">    {W : Set G.edgeSet} (hfin : W.Finite) (hW : IsClosed G.lineGraph ⇑φ a b W)</span></span>
+<span class="line"><span class="sh3">    (ψ : EdgeColouring G k) (hψ : ⇑ψ = swapOn ⇑φ a b W) : EdgeKempeEquivalent G φ ψ := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rcases eq_or_ne a b </span><span class="sh1">with</span><span class="sh3"> rfl | hab</span></span>
+<span class="line"><span class="sh3">  · rw [swapOn_self] at hψ</span></span>
+<span class="line"><span class="sh3">    rw [RelHom.ext (congrFun hψ)]</span></span>
+<span class="line"><span class="sh3">    exact Relation.ReflTransGen.refl</span></span>
+<span class="line"><span class="sh1">  suffices</span><span class="sh3"> key : ∀ n, ∀ (φ : EdgeColouring G k) (W : Set G.edgeSet), W.Finite → W.ncard ≤ n →</span></span>
+<span class="line"><span class="sh3">      IsClosed G.lineGraph ⇑φ a b W → ∀ ψ : EdgeColouring G k, ⇑ψ = swapOn ⇑φ a b W →</span></span>
+<span class="line"><span class="sh3">      EdgeKempeEquivalent G φ ψ </span><span class="sh1">from</span></span>
+<span class="line"><span class="sh3">    key _ φ W hfin le_rfl hW ψ hψ</span></span>
+<span class="line"><span class="sh3">  intro n</span></span>
+<span class="line"><span class="sh3">  induction n </span><span class="sh1">with</span></span>
+<span class="line"><span class="sh3">  | zero =></span></span>
+<span class="line"><span class="sh3">    intro φ W hfin hn hW ψ hψ</span></span>
+<span class="line"><span class="sh3">    obtain rfl : W = ∅ := (Set.ncard_eq_zero hfin).</span><span class="sh4">1</span><span class="sh3"> (Nat.le_zero.</span><span class="sh4">1</span><span class="sh3"> hn)</span></span>
+<span class="line"><span class="sh3">    rw [swapOn_empty] at hψ</span></span>
+<span class="line"><span class="sh3">    rw [RelHom.ext (congrFun hψ)]</span></span>
+<span class="line"><span class="sh3">    exact Relation.ReflTransGen.refl</span></span>
+<span class="line"><span class="sh3">  | succ n ih =></span></span>
+<span class="line"><span class="sh3">    intro φ W hfin hn hW ψ hψ</span></span>
+<span class="line"><span class="sh3">    rcases W.eq_empty_or_nonempty </span><span class="sh1">with</span><span class="sh3"> rfl | ⟨e₀, h₀⟩</span></span>
+<span class="line"><span class="sh3">    · rw [swapOn_empty] at hψ</span></span>
+<span class="line"><span class="sh3">      rw [RelHom.ext (congrFun hψ)]</span></span>
+<span class="line"><span class="sh3">      exact Relation.ReflTransGen.refl</span></span>
+<span class="line"><span class="sh3">    · set S : Set G.edgeSet := {e | (twoColour G.lineGraph ⇑φ a b).Reachable e₀ e} </span><span class="sh1">with</span><span class="sh3"> hSdef</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hS : IsChainOf G.lineGraph ⇑φ a b S := ⟨e₀, hW.</span><span class="sh4">1</span><span class="sh3"> e₀ h₀, hSdef⟩</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hSW : S ⊆ W := hW.chain_subset h₀</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> h₀S : e₀ ∈ S := Reachable.refl e₀</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hlt := ncard_diff_lt hfin h₀ h₀S</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hchange : IsEdgeKempeChange G φ (swapColouring φ a b S hS.isClosed) :=</span></span>
+<span class="line"><span class="sh3">        ⟨a, b, S, hab, (isEdgeKempeChain_iff φ a b S).</span><span class="sh4">2</span><span class="sh3"> hS, rfl⟩</span></span>
+<span class="line"><span class="sh3">      refine Relation.ReflTransGen.head hchange</span></span>
+<span class="line"><span class="sh3">        (ih (swapColouring φ a b S hS.isClosed) (W \ S) hfin.sdiff (</span><span class="sh1">by</span><span class="sh3"> omega)</span></span>
+<span class="line"><span class="sh3">          (isClosed_swapOn (hW.diff hS) S) ψ ?_)</span></span>
+<span class="line"><span class="sh3">      rw [hψ, coe_swapColouring, swapOn_swapOn_diff hSW]</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Kempe.lean#L568-L606">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m156">Passage 156</a>, page 36 (paper.tex, lines 2547–2556)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

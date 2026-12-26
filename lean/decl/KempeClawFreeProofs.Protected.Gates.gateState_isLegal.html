@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Gates.gateState_isLegal · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Gates.gateState_isLegal</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.GateLaws</code></p>
+<p>Under a proper coloring, the gate represents a legal local state if there are pairwise distinct
+sets <code>pi 0</code>, <code>pi 1</code> and <code>pi 2</code> of colors such that, for every slot <code>j</code> whose two edges have
+different colors, these two colors form <code>pi j</code>. By <code>lem:triangle</code>, the color pairs at the triangle
+have this property.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- Under a proper coloring, the gate represents a legal local state if there are pairwise distinct</span></span>
+<span class="line"><span class="sh5">sets `pi 0`, `pi 1` and `pi 2` of colors such that, for every slot `j` whose two edges have</span></span>
+<span class="line"><span class="sh5">different colors, these two colors form `pi j`. By `lem:triangle`, the color pairs at the triangle</span></span>
+<span class="line"><span class="sh5">have this property. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> gateState_isLegal</span><span class="sh3"> (t : VertexType) (col : (gate hk t).Edge → Fin k)</span></span>
+<span class="line"><span class="sh3">    (hcol : (gate hk t).IsColouring k col) (pi : Slot → Finset (Fin k))</span></span>
+<span class="line"><span class="sh3">    (hdist : ∀ j j', j ≠ j' → pi j ≠ pi j')</span></span>
+<span class="line"><span class="sh3">    (hpi : ∀ j, col (slot hk t j </span><span class="sh4">false</span><span class="sh3">) ≠ col (slot hk t j </span><span class="sh4">true</span><span class="sh3">) →</span></span>
+<span class="line"><span class="sh3">      pi j = {col (slot hk t j </span><span class="sh4">false</span><span class="sh3">), col (slot hk t j </span><span class="sh4">true</span><span class="sh3">)}) :</span></span>
+<span class="line"><span class="sh3">    IsLegalState t (gateState hk t col) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  cases t</span></span>
+<span class="line"><span class="sh3">  · change gateState hk .and col </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∨</span></span>
+<span class="line"><span class="sh3">      (gateState hk .and col </span><span class="sh4">1</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∧ gateState hk .and col </span><span class="sh4">2</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">    cases h0 : gateState hk .and col </span><span class="sh4">0</span></span>
+<span class="line"><span class="sh3">    · </span><span class="sh1">have</span><span class="sh3"> heq : col (andSlot hk </span><span class="sh4">0</span><span class="sh4"> false</span><span class="sh3">) = col (andSlot hk </span><span class="sh4">0</span><span class="sh4"> true</span><span class="sh3">) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">        by_contra hne</span></span>
+<span class="line"><span class="sh1">        have</span><span class="sh3"> ht : slotBit hk .and </span><span class="sh4">0</span><span class="sh3"> col = </span><span class="sh4">true</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">          (slotBit_eq_true_iff hk .and </span><span class="sh4">0</span><span class="sh3"> col).</span><span class="sh4">2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> simp [pBit, slot, hne])</span></span>
+<span class="line"><span class="sh3">        change gateState hk .and col </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> at ht</span></span>
+<span class="line"><span class="sh3">        rw [h0] at ht</span></span>
+<span class="line"><span class="sh3">        contradiction</span></span>
+<span class="line"><span class="sh3">      obtain ⟨h1, hpair⟩ := and_zero_law hk col hcol heq</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> h2 : col (andSlot hk </span><span class="sh4">2</span><span class="sh4"> false</span><span class="sh3">) = col (andSlot hk </span><span class="sh4">2</span><span class="sh4"> true</span><span class="sh3">) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">        by_contra hne</span></span>
+<span class="line"><span class="sh3">        apply hdist </span><span class="sh4">1</span><span class="sh4"> 2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide)</span></span>
+<span class="line"><span class="sh3">        rw [hpi </span><span class="sh4">1</span><span class="sh3"> h1, hpi </span><span class="sh4">2</span><span class="sh3"> hne]</span></span>
+<span class="line"><span class="sh3">        exact hpair hne</span></span>
+<span class="line"><span class="sh3">      refine Or.inr ⟨?_, ?_⟩</span></span>
+<span class="line"><span class="sh3">      · exact (slotBit_eq_true_iff hk .and </span><span class="sh4">1</span><span class="sh3"> col).</span><span class="sh4">2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> simp [pBit, slot, h1])</span></span>
+<span class="line"><span class="sh3">      · exact (slotBit_eq_true_iff hk .and </span><span class="sh4">2</span><span class="sh3"> col).</span><span class="sh4">2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> simp [pBit, slot, h2])</span></span>
+<span class="line"><span class="sh3">    · exact Or.inl rfl</span></span>
+<span class="line"><span class="sh3">  · obtain ⟨j, hj⟩ := or_some_slot_equal hk col hcol</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hb : gateState hk .or col j = </span><span class="sh4">true</span><span class="sh3"> :=</span></span>
+<span class="line"><span class="sh3">      (slotBit_eq_true_iff hk .or j col).</span><span class="sh4">2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> simp [pBit, hj])</span></span>
+<span class="line"><span class="sh3">    fin_cases j</span></span>
+<span class="line"><span class="sh3">    · exact Or.inl hb</span></span>
+<span class="line"><span class="sh3">    · exact Or.inr (Or.inl hb)</span></span>
+<span class="line"><span class="sh3">    · exact Or.inr (Or.inr hb)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/GateLaws.lean#L82-L119">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m68">Passage 68</a>, page 23 (paper.tex, lines 1742–1752)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

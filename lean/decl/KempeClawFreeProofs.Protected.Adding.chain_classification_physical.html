@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Adding.chain_classification_physical · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Adding.chain_classification_physical</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.AddingSeries</code></p>
+<p>The same classification, with the digons given by their places inside the components.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- The same classification, with the digons given by their places inside the components. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> chain_classification_physical</span><span class="sh3"> (I : Network.Input) (hk : </span><span class="sh4">3</span><span class="sh3"> ≤ k)</span></span>
+<span class="line"><span class="sh3">    {c : (I.network (le_refl </span><span class="sh4">3</span><span class="sh3">)).Edge → Fin </span><span class="sh4">3</span><span class="sh3">} {a b : Fin </span><span class="sh4">3</span><span class="sh3">} (hab : a ≠ b)</span></span>
+<span class="line"><span class="sh3">    {S : Set (I.network hk).Edge}</span></span>
+<span class="line"><span class="sh3">    (hS : IsChain ((cover I hk).lift hk c) (a.castLE hk) (b.castLE hk) S) :</span></span>
+<span class="line"><span class="sh3">    (∃ Y, IsChain c a b Y ∧ S = (cover I hk).liftChain hk c a b Y) ∨</span></span>
+<span class="line"><span class="sh3">      ∃! d : PhysicalDigon I k,</span></span>
+<span class="line"><span class="sh3">        ¬ (c (physicalDigonEquiv I k d).</span><span class="sh4">1</span><span class="sh3"> = a ∨ c (physicalDigonEquiv I k d).</span><span class="sh4">1</span><span class="sh3"> = b) ∧</span></span>
+<span class="line"><span class="sh3">        S = physicalParallelPair I hk d := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rcases chain_classification I hk hab hS </span><span class="sh1">with</span><span class="sh3"> h | ⟨d, hd, hu⟩</span></span>
+<span class="line"><span class="sh3">  · exact Or.inl h</span></span>
+<span class="line"><span class="sh3">  · refine Or.inr ⟨(physicalDigonEquiv I k).symm d, ?_, ?_⟩</span></span>
+<span class="line"><span class="sh3">    · simpa only [physicalParallelPair, Equiv.apply_symm_apply] </span><span class="sh1">using</span><span class="sh3"> hd</span></span>
+<span class="line"><span class="sh3">    · intro d' hd'</span></span>
+<span class="line"><span class="sh3">      apply (physicalDigonEquiv I k).injective</span></span>
+<span class="line"><span class="sh3">      rw [Equiv.apply_symm_apply]</span></span>
+<span class="line"><span class="sh3">      exact hu _ hd'</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/AddingSeries.lean#L133-L149">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m147">Passage 147</a>, page 35 (paper.tex, lines 2462–2475)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Projection.slotBit_change_unique · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Projection.slotBit_change_unique</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.Projection</code></p>
+<p><code>lem:guard</code>: for <code>P</code>-related colorings <code>c</code> and <code>c&#x27;</code> of <code>F^k_X</code>, at most one slot of the gate
+at any vertex of <code>X</code> represents different bits under <code>c</code> and under <code>c&#x27;</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:guard`: for `P`-related colorings `c` and `c'` of `F^k_X`, at most one slot of the gate</span></span>
+<span class="line"><span class="sh5">at any vertex of `X` represents different bits under `c` and under `c'`. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> slotBit_change_unique</span><span class="sh3"> (a b : Fin k) (hab : a ≠ b) (c c' : (I.network hk).Edge → Fin k)</span></span>
+<span class="line"><span class="sh3">    (hc : (I.network hk).IsColouring k c) (hc' : (I.network hk).IsColouring k c')</span></span>
+<span class="line"><span class="sh3">    (hcc' : PRelated a b c c') (z : I.X.V) {j j' : Slot}</span></span>
+<span class="line"><span class="sh3">    (hj : slotBit hk (I.X.vertexType z) j ((I.gateEmb hk z).restrict c) ≠</span></span>
+<span class="line"><span class="sh3">        slotBit hk (I.X.vertexType z) j ((I.gateEmb hk z).restrict c'))</span></span>
+<span class="line"><span class="sh3">    (hj' : slotBit hk (I.X.vertexType z) j' ((I.gateEmb hk z).restrict c) ≠</span></span>
+<span class="line"><span class="sh3">        slotBit hk (I.X.vertexType z) j' ((I.gateEmb hk z).restrict c')) :</span></span>
+<span class="line"><span class="sh3">    j = j' := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  by_contra hne</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hchj : ¬ (c (I.slotEdge hk z j </span><span class="sh4">false</span><span class="sh3">) = c (I.slotEdge hk z j </span><span class="sh4">true</span><span class="sh3">) ↔</span></span>
+<span class="line"><span class="sh3">      c' (I.slotEdge hk z j </span><span class="sh4">false</span><span class="sh3">) = c' (I.slotEdge hk z j </span><span class="sh4">true</span><span class="sh3">)) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [← restrict_gateEmb_slot hk I c, ← restrict_gateEmb_slot hk I c,</span></span>
+<span class="line"><span class="sh3">      ← restrict_gateEmb_slot hk I c', ← restrict_gateEmb_slot hk I c']</span></span>
+<span class="line"><span class="sh3">    exact (slotBit_ne_iff hk (I.X.vertexType z) j _ _).</span><span class="sh4">1</span><span class="sh3"> hj</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hchj' : ¬ (c (I.slotEdge hk z j' </span><span class="sh4">false</span><span class="sh3">) = c (I.slotEdge hk z j' </span><span class="sh4">true</span><span class="sh3">) ↔</span></span>
+<span class="line"><span class="sh3">      c' (I.slotEdge hk z j' </span><span class="sh4">false</span><span class="sh3">) = c' (I.slotEdge hk z j' </span><span class="sh4">true</span><span class="sh3">)) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [← restrict_gateEmb_slot hk I c, ← restrict_gateEmb_slot hk I c,</span></span>
+<span class="line"><span class="sh3">      ← restrict_gateEmb_slot hk I c', ← restrict_gateEmb_slot hk I c']</span></span>
+<span class="line"><span class="sh3">    exact (slotBit_ne_iff hk (I.X.vertexType z) j' _ _).</span><span class="sh4">1</span><span class="sh3"> hj'</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hPj := (piSet_eq_pair_of_change hk I a b hab c c' hc hc' hcc' z j hchj).</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hPj' := (piSet_eq_pair_of_change hk I a b hab c c' hc hc' hcc' z j' hchj').</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh3">  exact piSet_ne hk I c hc z hne (hPj.trans hPj'.symm)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/Projection.lean#L447-L470">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m73">Passage 73</a>, page 24 (paper.tex, lines 1828–1833)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

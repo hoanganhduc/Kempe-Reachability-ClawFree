@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Negator.isOfDegree · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Negator.isOfDegree</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Negator</code></p>
+<p><code>W_k</code> is a multipole of degree <code>k</code> (<code>lem:negator-law</code>): at the vertices of the copies by the
+embeddings, and at the vertices <code>Z</code> by the multiplicities <code>(k - 1 - i) + (i + 1)</code> of the multiple
+edges <code>c</code> and <code>a</code> attached there.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `W_k` is a multipole of degree `k` (`lem:negator-law`): at the vertices of the copies by the</span></span>
+<span class="line"><span class="sh5">embeddings, and at the vertices `Z` by the multiplicities `(k - 1 - i) + (i + 1)` of the multiple</span></span>
+<span class="line"><span class="sh5">edges `c` and `a` attached there. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> isOfDegree</span><span class="sh3"> (hk : </span><span class="sh4">3</span><span class="sh3"> ≤ k) : (negator k).IsOfDegree k := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  refine ⟨loopless, </span><span class="sh1">fun</span><span class="sh3"> v => ?_⟩</span></span>
+<span class="line"><span class="sh3">  rcases v </span><span class="sh1">with</span><span class="sh3"> ⟨j, v⟩ | i</span></span>
+<span class="line"><span class="sh3">  · rw [</span><span class="sh1">show</span><span class="sh3"> Sum.inl (j, v) = (emb j).vmap v </span><span class="sh1">from</span><span class="sh3"> rfl, (emb j).card_incident]</span></span>
+<span class="line"><span class="sh3">    exact (H_isOfDegree (j.val + </span><span class="sh4">1</span><span class="sh3">) (</span><span class="sh1">by</span><span class="sh3"> omega) (</span><span class="sh1">by</span><span class="sh1"> have</span><span class="sh3"> := j.</span><span class="sh4">2</span><span class="sh3">; omega)).</span><span class="sh4">2</span><span class="sh3"> v</span></span>
+<span class="line"><span class="sh3">  · </span><span class="sh1">have</span><span class="sh3"> hcount := card_subtype_sigma_fin (mult k) (</span><span class="sh1">fun</span><span class="sh3"> p : Fin (k - </span><span class="sh4">2</span><span class="sh3">) × Cls =></span></span>
+<span class="line"><span class="sh3">      (p.</span><span class="sh4">1</span><span class="sh3">.val = i.val ∧ p.</span><span class="sh4">2</span><span class="sh3"> = .c) ∨ (p.</span><span class="sh4">1</span><span class="sh3">.val = i.val + </span><span class="sh4">1</span><span class="sh3"> ∧ p.</span><span class="sh4">2</span><span class="sh3"> = .a))</span></span>
+<span class="line"><span class="sh3">    rw [Nat.card_congr (Equiv.subtypeEquivRight (</span><span class="sh1">fun</span><span class="sh3"> e => incident_inr_iff i e)), hcount]</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hi := i.</span><span class="sh4">2</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hfilter : univ.filter (</span><span class="sh1">fun</span><span class="sh3"> p : Fin (k - </span><span class="sh4">2</span><span class="sh3">) × Cls =></span></span>
+<span class="line"><span class="sh3">        (p.</span><span class="sh4">1</span><span class="sh3">.val = i.val ∧ p.</span><span class="sh4">2</span><span class="sh3"> = .c) ∨ (p.</span><span class="sh4">1</span><span class="sh3">.val = i.val + </span><span class="sh4">1</span><span class="sh3"> ∧ p.</span><span class="sh4">2</span><span class="sh3"> = .a))</span></span>
+<span class="line"><span class="sh3">        = {(⟨i.val, </span><span class="sh1">by</span><span class="sh3"> omega⟩, .c), (⟨i.val + </span><span class="sh4">1</span><span class="sh3">, </span><span class="sh1">by</span><span class="sh3"> omega⟩, .a)} := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">      ext ⟨j, x⟩</span></span>
+<span class="line"><span class="sh3">      simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton, Prod.mk.injEq,</span></span>
+<span class="line"><span class="sh3">        Fin.ext_iff]</span></span>
+<span class="line"><span class="sh3">    rw [hfilter, Finset.sum_pair (</span><span class="sh1">by</span><span class="sh3"> simp)]</span></span>
+<span class="line"><span class="sh3">    simp [mult, KempeClawFree.InvertingComponent.multiplicity]</span></span>
+<span class="line"><span class="sh3">    omega</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Negator.lean#L359-L379">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m51">Passage 51</a>, page 19 (paper.tex, lines 1430–1446)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

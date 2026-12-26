@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Kempe.moveEquiv_swapOn · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Kempe.moveEquiv_swapOn</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Kempe</code></p>
+<p><code>lem:closed-set</code>: the exchange of <code>a</code> and <code>b</code> on a closed set <code>W</code> is a sequence of moves.
+The proof is by induction on the size of <code>W</code>: the chain of an edge of <code>W</code> lies in <code>W</code>, the exchange
+on it is a move, and the rest of <code>W</code> is closed for the new coloring, since a move does not change
+the two-color adjacency. The map <code>c</code> need not be a coloring; when it is, so is every coloring of
+the sequence (<code>MoveEquiv.isColouring</code>).</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:closed-set`: the exchange of `a` and `b` on a closed set `W` is a sequence of moves.</span></span>
+<span class="line"><span class="sh5">The proof is by induction on the size of `W`: the chain of an edge of `W` lies in `W`, the exchange</span></span>
+<span class="line"><span class="sh5">on it is a move, and the rest of `W` is closed for the new coloring, since a move does not change</span></span>
+<span class="line"><span class="sh5">the two-color adjacency. The map `c` need not be a coloring; when it is, so is every coloring of</span></span>
+<span class="line"><span class="sh5">the sequence (`MoveEquiv.isColouring`). -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> moveEquiv_swapOn</span><span class="sh3"> {c : F.Edge → Fin k} {a b : Fin k} {W : Set F.Edge}</span></span>
+<span class="line"><span class="sh3">    (hW : IsClosed (shareGraph F) c a b W) : MoveEquiv c (swapOn c a b W) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rcases eq_or_ne a b </span><span class="sh1">with</span><span class="sh3"> rfl | hab</span></span>
+<span class="line"><span class="sh3">  · rw [swapOn_self]</span></span>
+<span class="line"><span class="sh3">    exact MoveEquiv.refl c</span></span>
+<span class="line"><span class="sh1">  suffices</span><span class="sh3"> key : ∀ n, ∀ (c : F.Edge → Fin k) (W : Set F.Edge), W.ncard ≤ n →</span></span>
+<span class="line"><span class="sh3">      IsClosed (shareGraph F) c a b W → MoveEquiv c (swapOn c a b W) </span><span class="sh1">from</span></span>
+<span class="line"><span class="sh3">    key _ c W le_rfl hW</span></span>
+<span class="line"><span class="sh3">  intro n</span></span>
+<span class="line"><span class="sh3">  induction n </span><span class="sh1">with</span></span>
+<span class="line"><span class="sh3">  | zero =></span></span>
+<span class="line"><span class="sh3">    intro c W hn hW</span></span>
+<span class="line"><span class="sh3">    obtain rfl : W = ∅ := (Set.ncard_eq_zero (Set.toFinite W)).</span><span class="sh4">1</span><span class="sh3"> (Nat.le_zero.</span><span class="sh4">1</span><span class="sh3"> hn)</span></span>
+<span class="line"><span class="sh3">    rw [swapOn_empty]</span></span>
+<span class="line"><span class="sh3">    exact MoveEquiv.refl c</span></span>
+<span class="line"><span class="sh3">  | succ n ih =></span></span>
+<span class="line"><span class="sh3">    intro c W hn hW</span></span>
+<span class="line"><span class="sh3">    rcases W.eq_empty_or_nonempty </span><span class="sh1">with</span><span class="sh3"> rfl | ⟨e₀, h₀⟩</span></span>
+<span class="line"><span class="sh3">    · rw [swapOn_empty]</span></span>
+<span class="line"><span class="sh3">      exact MoveEquiv.refl c</span></span>
+<span class="line"><span class="sh3">    · set S : Set F.Edge := {e | (twoColourGraph c a b).Reachable e₀ e} </span><span class="sh1">with</span><span class="sh3"> hSdef</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hS : IsChain c a b S := ⟨e₀, hW.</span><span class="sh4">1</span><span class="sh3"> e₀ h₀, hSdef⟩</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hSW : S ⊆ W := hW.chain_subset h₀</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> h₀S : e₀ ∈ S := Reachable.refl e₀</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hlt := ncard_diff_lt (Set.toFinite W) h₀ h₀S</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> := ih (swapOn c a b S) (W \ S) (</span><span class="sh1">by</span><span class="sh3"> omega) (isClosed_swapOn (hW.diff hS) S)</span></span>
+<span class="line"><span class="sh3">      rw [swapOn_swapOn_diff hSW] at this</span></span>
+<span class="line"><span class="sh3">      exact Relation.ReflTransGen.head ⟨a, b, S, hab, hS, rfl⟩ this</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Kempe.lean#L487-L519">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m155">Passage 155</a>, page 36 (paper.tex, lines 2546–2557)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

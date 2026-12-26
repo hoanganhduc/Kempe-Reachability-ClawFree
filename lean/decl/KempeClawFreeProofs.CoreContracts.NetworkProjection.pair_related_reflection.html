@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.CoreContracts.NetworkProjection.pair_related_reflection · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.CoreContracts.NetworkProjection.pair_related_reflection</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.CoreContracts</code></p>
+<p>Proves part of Lemma 3.11 (<code>lem:reflection</code>) of the paper.
+Let <code>c</code> and <code>c&#x27;</code> be proper colorings of the network such that <code>c&#x27;</code> arises from <code>c</code> by exchanging two
+colors on some edges. No two edges of the source graph that the projections of <code>c</code> and <code>c&#x27;</code> direct
+differently share an end. Reversing these edges one at a time, in any order, goes from the first
+projection to the second through legal reversals, so the second projection is reachable from the
+first.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves part of Lemma 3.11 (`lem:reflection`) of the paper.</span></span>
+<span class="line"><span class="sh5">Let `c` and `c'` be proper colorings of the network such that `c'` arises from `c` by exchanging two</span></span>
+<span class="line"><span class="sh5">colors on some edges. No two edges of the source graph that the projections of `c` and `c'` direct</span></span>
+<span class="line"><span class="sh5">differently share an end. Reversing these edges one at a time, in any order, goes from the first</span></span>
+<span class="line"><span class="sh5">projection to the second through legal reversals, so the second projection is reachable from the</span></span>
+<span class="line"><span class="sh5">first.</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> pair_related_reflection</span><span class="sh3"> :</span></span>
+<span class="line"><span class="sh3">  ∀ {k : ℕ} (hk : </span><span class="sh4">3</span><span class="sh3"> ≤ k) (I : Input)</span></span>
+<span class="line"><span class="sh3">    (c c' : (I.network hk).Edge → Fin k) (a b : Fin k),</span></span>
+<span class="line"><span class="sh3">    a ≠ b → (I.network hk).IsColouring k c → (I.network hk).IsColouring k c' →</span></span>
+<span class="line"><span class="sh3">    PRelated a b c c' →</span></span>
+<span class="line"><span class="sh3">    ∃ x y : I.X.LegalConfiguration,</span></span>
+<span class="line"><span class="sh3">      x.</span><span class="sh4">1</span><span class="sh3"> = project hk I c ∧ y.</span><span class="sh4">1</span><span class="sh3"> = project hk I c' ∧</span></span>
+<span class="line"><span class="sh3">      ∃ h : I.X.LocalChangeUnique x.</span><span class="sh4">1</span><span class="sh3"> y.</span><span class="sh4">1</span><span class="sh3">,</span></span>
+<span class="line"><span class="sh3">        I.X.Reachable x y ∧</span></span>
+<span class="line"><span class="sh3">        ∀ order : List I.X.E, order.Nodup →</span></span>
+<span class="line"><span class="sh3">          (∀ e ∈ order, x.</span><span class="sh4">1</span><span class="sh3"> e ≠ y.</span><span class="sh4">1</span><span class="sh3"> e) →</span></span>
+<span class="line"><span class="sh3">          (∀ e, x.</span><span class="sh4">1</span><span class="sh3"> e ≠ y.</span><span class="sh4">1</span><span class="sh3"> e → e ∈ order) →</span></span>
+<span class="line"><span class="sh3">          (∀ i : Fin order.length,</span></span>
+<span class="line"><span class="sh3">            I.X.IsLegalReversal</span></span>
+<span class="line"><span class="sh3">              (I.X.mixedConfiguration x y h (order.take i.val).toFinset)</span></span>
+<span class="line"><span class="sh3">              (I.X.mixedConfiguration x y h (order.take (i.val + </span><span class="sh4">1</span><span class="sh3">)).toFinset)) ∧</span></span>
+<span class="line"><span class="sh3">          I.X.mixedConfiguration x y h order.toFinset = y :=</span></span>
+<span class="line"><span class="sh1">  by</span></span>
+<span class="line"><span class="sh3">    intro k hk I c c' a b hab hc hc' hcc'</span></span>
+<span class="line"><span class="sh1">    let</span><span class="sh3"> x : I.X.LegalConfiguration :=</span></span>
+<span class="line"><span class="sh3">      ⟨project hk I c, KempeClawFreeProofs.Protected.Projection.project_isLegal hk I c hc⟩</span></span>
+<span class="line"><span class="sh1">    let</span><span class="sh3"> y : I.X.LegalConfiguration :=</span></span>
+<span class="line"><span class="sh3">      ⟨project hk I c', KempeClawFreeProofs.Protected.Projection.project_isLegal hk I c' hc'⟩</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> h : I.X.LocalChangeUnique x.</span><span class="sh4">1</span><span class="sh3"> y.</span><span class="sh4">1</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">      intro z j j' hj hj'</span></span>
+<span class="line"><span class="sh3">      change I.X.localState (project hk I c) z j ≠ I.X.localState (project hk I c') z j at hj</span></span>
+<span class="line"><span class="sh3">      change I.X.localState (project hk I c) z j' ≠ I.X.localState (project hk I c') z j' at hj'</span></span>
+<span class="line"><span class="sh3">      rw [KempeClawFreeProofs.Protected.Projection.localState_project_eq hk I c hc,</span></span>
+<span class="line"><span class="sh3">        KempeClawFreeProofs.Protected.Projection.localState_project_eq hk I c' hc'] at hj hj'</span></span>
+<span class="line"><span class="sh3">      exact KempeClawFreeProofs.Protected.Projection.slotBit_change_unique</span></span>
+<span class="line"><span class="sh3">        hk I a b hab c c' hc hc' hcc' z hj hj'</span></span>
+<span class="line"><span class="sh3">    refine ⟨x, y, rfl, rfl, h, ?_, ?_⟩</span></span>
+<span class="line"><span class="sh3">    · exact KempeClawFreeProofs.Protected.Projection.reachable_project_step hk I c c' a b hab hc hc' hcc'</span></span>
+<span class="line"><span class="sh3">    · intro order hnodup hchanged hcover</span></span>
+<span class="line"><span class="sh3">      exact ⟨</span><span class="sh1">fun</span><span class="sh3"> i => KempeClawFreeProofs.Protected.Source.Graph.mixedConfiguration_prefix_step</span></span>
+<span class="line"><span class="sh3">        I.X x y h order hnodup hchanged i,</span></span>
+<span class="line"><span class="sh3">        KempeClawFreeProofs.Protected.Source.Graph.mixedConfiguration_list_eq I.X x y h order hcover⟩</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/CoreContracts.lean#L29-L73">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m75">Passage 75</a>, page 25 (paper.tex, lines 1854–1866)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

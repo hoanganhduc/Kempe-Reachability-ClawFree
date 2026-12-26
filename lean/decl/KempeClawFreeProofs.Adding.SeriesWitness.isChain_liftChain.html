@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Adding.SeriesWitness.isChain_liftChain · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Adding.SeriesWitness.isChain_liftChain</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Adding.SeriesChains</code></p>
+<p>Proves part of Lemma 4.13 (<code>lem:digon</code>) of the paper.
+The lift of one chain is one chain. A local cover alone gives only a closed set; the proof uses the
+series of digons that <code>SeriesWitness</code> records.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves part of Lemma 4.13 (`lem:digon`) of the paper.</span></span>
+<span class="line"><span class="sh5">The lift of one chain is one chain. A local cover alone gives only a closed set; the proof uses the</span></span>
+<span class="line"><span class="sh5">series of digons that `SeriesWitness` records.</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> isChain_liftChain</span><span class="sh3"> (hk : </span><span class="sh4">3</span><span class="sh3"> ≤ k) {c : F.Edge → Fin </span><span class="sh4">3</span><span class="sh3">} {a b : Fin </span><span class="sh4">3</span><span class="sh3">}</span></span>
+<span class="line"><span class="sh3">    (hab : a ≠ b) {Y : Set F.Edge} (hY : IsChain c a b Y) :</span></span>
+<span class="line"><span class="sh3">    IsChain (D.lift hk c) (a.castLE hk) (b.castLE hk) (D.liftChain hk c a b Y) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hcl := D.isClosed_liftChain hk</span></span>
+<span class="line"><span class="sh3">    ((isClosed_iff_forall_closedAt c a b Y).mp hY.isClosed).</span><span class="sh4">2</span></span>
+<span class="line"><span class="sh3">  obtain ⟨e₀, he₀, hYeq⟩ := hY</span></span>
+<span class="line"><span class="sh1">  let</span><span class="sh3"> x₀ := SeriesExpansion.segment F n e₀ </span><span class="sh4">0</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hx₀ : (W.iso.edgeEquiv x₀).val ∈ D.liftChain hk c a b Y := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    apply (W.mem_liftChain_image hk c a b Y x₀).mpr</span></span>
+<span class="line"><span class="sh3">    exact ⟨</span><span class="sh1">by</span><span class="sh3"> rw [hYeq]; exact .refl _, he₀⟩</span></span>
+<span class="line"><span class="sh3">  refine isChain_of_isClosed hcl hx₀ ?_</span></span>
+<span class="line"><span class="sh3">  intro f hf</span></span>
+<span class="line"><span class="sh1">  let</span><span class="sh3"> f' : D.retained.Edge := ⟨f, hf.</span><span class="sh4">1</span><span class="sh3">⟩</span></span>
+<span class="line"><span class="sh1">  let</span><span class="sh3"> x := W.iso.edgeEquiv.symm f'</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hxf : (W.iso.edgeEquiv x).val = f := congrArg Subtype.val</span></span>
+<span class="line"><span class="sh3">    (W.iso.edgeEquiv.apply_symm_apply f')</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hx := (W.mem_liftChain_image hk c a b Y x).mp (hxf ▸ hf)</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hxbase : c x.</span><span class="sh4">1</span><span class="sh3"> = a ∨ c x.</span><span class="sh4">1</span><span class="sh3"> = b := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    exact IsChainOf.colour ⟨e₀, he₀, hYeq⟩ hx.</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hreach : (twoColourGraph c a b).Reachable e₀ x.</span><span class="sh4">1</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [hYeq] at hx</span></span>
+<span class="line"><span class="sh3">    exact hx.</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hmodel := (SeriesExpansion.reachable_segments (n := n) hab hreach).trans</span></span>
+<span class="line"><span class="sh3">    (SeriesExpansion.reachable_fiber hab x hxbase hx.</span><span class="sh4">2</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> := hmodel.map (W.twoColourHom hk c a b)</span></span>
+<span class="line"><span class="sh3">  change (twoColourGraph (D.lift hk c) (a.castLE hk) (b.castLE hk)).Reachable</span></span>
+<span class="line"><span class="sh3">    (W.iso.edgeEquiv x₀).val (W.iso.edgeEquiv x).val at this</span></span>
+<span class="line"><span class="sh3">  rwa [hxf] at this</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Adding/SeriesChains.lean#L265-L297">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m144">Passage 144</a>, page 35 (paper.tex, lines 2459–2478)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

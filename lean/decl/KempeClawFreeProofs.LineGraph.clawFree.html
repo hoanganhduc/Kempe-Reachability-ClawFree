@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.LineGraph.clawFree · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.LineGraph.clawFree</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.LineGraph</code></p>
+<p>Proves part of Lemma 2.4 (<code>lem:line-graphs</code>) of the paper.
+Proves part of Corollary 5.9 (<code>cor:source-equivalence</code>) of the paper.
+Among any three edges that meet an edge, two share an end, so no line graph contains an induced
+claw.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves part of Lemma 2.4 (`lem:line-graphs`) of the paper.</span></span>
+<span class="line"><span class="sh5">Proves part of Corollary 5.9 (`cor:source-equivalence`) of the paper.</span></span>
+<span class="line"><span class="sh5">Among any three edges that meet an edge, two share an end, so no line graph contains an induced</span></span>
+<span class="line"><span class="sh5">claw.</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> clawFree</span><span class="sh3"> {V : </span><span class="sh1">Type</span><span class="sh3">*} (G : SimpleGraph V) : IsClawFree G.lineGraph := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  rintro ⟨f⟩</span></span>
+<span class="line"><span class="sh3">  obtain ⟨u, v, huv⟩ := exists_ends (f (Sum.inl </span><span class="sh4">0</span><span class="sh3">))</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hend : ∀ i : Fin </span><span class="sh4">3</span><span class="sh3">, u ∈ (f (Sum.inr i) : Sym2 V) ∨ v ∈ (f (Sum.inr i) : Sym2 V) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    intro i</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hadj : G.lineGraph.Adj (f (Sum.inl </span><span class="sh4">0</span><span class="sh3">)) (f (Sum.inr i)) := f.map_adj_iff.mpr (</span><span class="sh1">by</span><span class="sh3"> simp)</span></span>
+<span class="line"><span class="sh3">    obtain ⟨-, w, hw₀, hwi⟩ := lineGraph_adj_iff_exists.mp hadj</span></span>
+<span class="line"><span class="sh3">    rw [huv, Sym2.mem_iff] at hw₀</span></span>
+<span class="line"><span class="sh3">    rcases hw₀ </span><span class="sh1">with</span><span class="sh3"> rfl | rfl</span></span>
+<span class="line"><span class="sh3">    · exact Or.inl hwi</span></span>
+<span class="line"><span class="sh3">    · exact Or.inr hwi</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hmeet : ∀ i j : Fin </span><span class="sh4">3</span><span class="sh3">, i ≠ j → ∀ w, w ∈ (f (Sum.inr i) : Sym2 V) →</span></span>
+<span class="line"><span class="sh3">      w ∈ (f (Sum.inr j) : Sym2 V) → False := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    intro i j hij w hwi hwj</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hne : f (Sum.inr i) ≠ f (Sum.inr j) := f.injective.ne (</span><span class="sh1">by</span><span class="sh3"> simpa </span><span class="sh1">using</span><span class="sh3"> hij)</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hadj : G.lineGraph.Adj (f (Sum.inr i)) (f (Sum.inr j)) :=</span></span>
+<span class="line"><span class="sh3">      lineGraph_adj_iff_exists.mpr ⟨hne, w, hwi, hwj⟩</span></span>
+<span class="line"><span class="sh3">    simpa </span><span class="sh1">using</span><span class="sh3"> f.map_adj_iff.mp hadj</span></span>
+<span class="line"><span class="sh3">  rcases hend </span><span class="sh4">0</span><span class="sh1"> with</span><span class="sh3"> h0 | h0 &#x3C;;> rcases hend </span><span class="sh4">1</span><span class="sh1"> with</span><span class="sh3"> h1 | h1 &#x3C;;> rcases hend </span><span class="sh4">2</span><span class="sh1"> with</span><span class="sh3"> h2 | h2</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">0</span><span class="sh4"> 1</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) u h0 h1</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">0</span><span class="sh4"> 1</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) u h0 h1</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">0</span><span class="sh4"> 2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) u h0 h2</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">1</span><span class="sh4"> 2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) v h1 h2</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">1</span><span class="sh4"> 2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) u h1 h2</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">0</span><span class="sh4"> 2</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) v h0 h2</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">0</span><span class="sh4"> 1</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) v h0 h1</span></span>
+<span class="line"><span class="sh3">  · exact hmeet </span><span class="sh4">0</span><span class="sh4"> 1</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) v h0 h1</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/LineGraph.lean#L244-L276">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m16">Passage 16</a>, page 8 (paper.tex, lines 681–694)</li><li><a href="../index.html#m203">Passage 203</a>, page 42 (paper.tex, lines 2898–2906)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

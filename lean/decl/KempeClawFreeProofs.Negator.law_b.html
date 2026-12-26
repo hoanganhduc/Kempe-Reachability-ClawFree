@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Negator.law_b · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Negator.law_b</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Negator</code></p>
+<p><code>lem:negator-law</code>(b): under every coloring of <code>W_k</code>, the <code>k - 2</code> residual edges have pairwise
+distinct colors, and a color occurs on a residual edge exactly when it occurs on neither edge of
+the unequal connector.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:negator-law`(b): under every coloring of `W_k`, the `k - 2` residual edges have pairwise</span></span>
+<span class="line"><span class="sh5">distinct colors, and a color occurs on a residual edge exactly when it occurs on neither edge of</span></span>
+<span class="line"><span class="sh5">the unequal connector. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> law_b</span><span class="sh3"> (hk : </span><span class="sh4">3</span><span class="sh3"> ≤ k) (col : (negator k).Edge → Fin k)</span></span>
+<span class="line"><span class="sh3">    (hcol : (negator k).IsColouring k col) :</span></span>
+<span class="line"><span class="sh3">    Function.Injective (</span><span class="sh1">fun</span><span class="sh3"> j => col (residual (k := k) j)) ∧</span></span>
+<span class="line"><span class="sh3">    ∀ h : Fin k, (∃ j, col (residual j) = h) ↔</span></span>
+<span class="line"><span class="sh3">      h ≠ col (unequalConnector hk col).</span><span class="sh4">1</span><span class="sh3"> ∧ h ≠ col (unequalConnector hk col).</span><span class="sh4">2</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  by_cases heq : col (inputA hk) = col (inputB hk)</span></span>
+<span class="line"><span class="sh3">  · </span><span class="sh1">have</span><span class="sh3"> := law_b_of hk col hcol </span><span class="sh4">0</span><span class="sh4"> 1</span><span class="sh4"> 2</span><span class="sh4"> 3</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) (</span><span class="sh1">by</span><span class="sh3"> decide) heq</span></span>
+<span class="line"><span class="sh3">      ⟨</span><span class="sh1">by</span><span class="sh3"> decide, </span><span class="sh1">by</span><span class="sh3"> decide⟩ ⟨</span><span class="sh1">by</span><span class="sh3"> decide, </span><span class="sh1">by</span><span class="sh3"> decide⟩</span></span>
+<span class="line"><span class="sh3">    simpa only [unequalConnector, ite_eq_left heq, danglingEdge, Sum.elim_inl, Matrix.cons_val]</span></span>
+<span class="line"><span class="sh1">      using</span><span class="sh3"> this</span></span>
+<span class="line"><span class="sh3">  · -- </span><span class="sh1">by</span><span class="sh3"> `law_a`, the output connector is equal</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hne : col (outputC hk) = col (outputD hk) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">      by_contra hne</span></span>
+<span class="line"><span class="sh3">      exact heq ((law_a hk col hcol).</span><span class="sh4">2</span><span class="sh3"> hne)</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> := law_b_of hk col hcol </span><span class="sh4">2</span><span class="sh4"> 3</span><span class="sh4"> 0</span><span class="sh4"> 1</span><span class="sh3"> (</span><span class="sh1">by</span><span class="sh3"> decide) (</span><span class="sh1">by</span><span class="sh3"> decide) hne</span></span>
+<span class="line"><span class="sh3">      ⟨</span><span class="sh1">by</span><span class="sh3"> decide, </span><span class="sh1">by</span><span class="sh3"> decide⟩ ⟨</span><span class="sh1">by</span><span class="sh3"> decide, </span><span class="sh1">by</span><span class="sh3"> decide⟩</span></span>
+<span class="line"><span class="sh3">    simpa only [unequalConnector, ite_eq_right heq, danglingEdge, Sum.elim_inl, Matrix.cons_val]</span></span>
+<span class="line"><span class="sh1">      using</span><span class="sh3"> this</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Negator.lean#L728-L748">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m55">Passage 55</a>, page 19 (paper.tex, lines 1434–1442)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

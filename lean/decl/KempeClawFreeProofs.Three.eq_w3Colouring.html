@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Three.eq_w3Colouring · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Three.eq_w3Colouring</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Three.W3</code></p>
+<p><code>lem:w3</code>(a), uniqueness: every coloring of <code>W_3</code> with the connector states <code>(a, b)</code> and
+<code>(c, d)</code> is <code>w3Colouring a b c d</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:w3`(a), uniqueness: every coloring of `W_3` with the connector states `(a, b)` and</span></span>
+<span class="line"><span class="sh5">`(c, d)` is `w3Colouring a b c d`. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> eq_w3Colouring</span><span class="sh3"> {a b c d : Fin </span><span class="sh4">3</span><span class="sh3">} (col : (negator </span><span class="sh4">3</span><span class="sh3">).Edge → Fin </span><span class="sh4">3</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">    (hcol : (negator </span><span class="sh4">3</span><span class="sh3">).IsColouring </span><span class="sh4">3</span><span class="sh3"> col) (ha : col (inputA le_rfl) = a)</span></span>
+<span class="line"><span class="sh3">    (hb : col (inputB le_rfl) = b) (hc : col (outputC le_rfl) = c)</span></span>
+<span class="line"><span class="sh3">    (hd : col (outputD le_rfl) = d) : col = w3Colouring a b c d := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  subst ha hb hc hd</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> h := (isColouring_iff col).</span><span class="sh4">1</span><span class="sh3"> hcol</span></span>
+<span class="line"><span class="sh3">  obtain ⟨-, hu, ht, hv, ho, hp, hq, hs, hr, he⟩ :=</span></span>
+<span class="line"><span class="sh3">    w3Cls_unique (col (edge .a)) (col (edge .b)) (col (edge .c)) (col (edge .d)) (col (edge .u))</span></span>
+<span class="line"><span class="sh3">      (col (edge .t)) (col (edge .v)) (col (edge .o)) (col (edge .p)) (col (edge .q))</span></span>
+<span class="line"><span class="sh3">      (col (edge .s)) (col (edge .r)) (col (edge .e)) (h .B) (h .D) (h .L) (h .R) (h .M) (h .C)</span></span>
+<span class="line"><span class="sh3">      (h .A)</span></span>
+<span class="line"><span class="sh3">  funext e</span></span>
+<span class="line"><span class="sh3">  obtain ⟨x, rfl⟩ := exists_eq_edge e</span></span>
+<span class="line"><span class="sh1">  show</span><span class="sh3"> col (edge x) = w3Cls (col (edge .a)) (col (edge .b)) (col (edge .c)) (col (edge .d)) x</span></span>
+<span class="line"><span class="sh3">  cases x &#x3C;;> first | rfl | assumption</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Three/W3.lean#L228-L244">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m83">Passage 83</a>, page 26 (paper.tex, lines 1938–1970)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

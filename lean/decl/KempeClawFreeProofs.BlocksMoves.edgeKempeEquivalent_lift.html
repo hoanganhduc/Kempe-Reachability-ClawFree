@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.BlocksMoves.edgeKempeEquivalent_lift · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.BlocksMoves.edgeKempeEquivalent_lift</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.BlocksMoves</code></p>
+<p><code>lem:blocks</code>(c): if <code>φ ∼_G φ&#x27;</code>, then <code>\overline{φ} ∼_{B(G)} \overline{φ&#x27;}</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:blocks`(c): if `φ ∼_G φ'`, then `\overline{φ} ∼_{B(G)} \overline{φ'}`. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> edgeKempeEquivalent_lift</span><span class="sh3"> {φ φ' : G.Edge → Fin k} (hφ : G.IsColouring k φ)</span></span>
+<span class="line"><span class="sh3">    (hφ' : G.IsColouring k φ') (h : MoveEquiv φ φ') :</span></span>
+<span class="line"><span class="sh3">    EdgeKempeEquivalent (blocks G num) (lift G num hφ) (lift G num hφ') := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">  unfold MoveEquiv at h</span></span>
+<span class="line"><span class="sh3">  induction h </span><span class="sh1">with</span></span>
+<span class="line"><span class="sh3">  | refl => exact Relation.ReflTransGen.refl</span></span>
+<span class="line"><span class="sh3">  | tail hc hmove ih =></span></span>
+<span class="line"><span class="sh3">    exact Relation.ReflTransGen.trans (ih (MoveEquiv.isColouring hφ hc))</span></span>
+<span class="line"><span class="sh3">      (edgeKempeEquivalent_lift_of_isMove num (MoveEquiv.isColouring hφ hc) hφ' hmove)</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/BlocksMoves.lean#L157-L166">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m182">Passage 182</a>, page 39 (paper.tex, lines 2705–2715)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

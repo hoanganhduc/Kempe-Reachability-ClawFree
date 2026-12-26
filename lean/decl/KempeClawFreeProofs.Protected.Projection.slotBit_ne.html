@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Projection.slotBit_ne · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Projection.slotBit_ne</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.Projection</code></p>
+<p><code>lem:projection</code>, first part: for every edge <code>f</code> of <code>X</code>, exactly one of the two slots at its
+ends represents <code>1</code>.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- `lem:projection`, first part: for every edge `f` of `X`, exactly one of the two slots at its</span></span>
+<span class="line"><span class="sh5">ends represents `1`. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> slotBit_ne</span><span class="sh3"> (hc : (I.network hk).IsColouring k c) (f : I.X.E) :</span></span>
+<span class="line"><span class="sh3">    slotBit hk (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">        ((I.gateEmb hk (I.endV f </span><span class="sh4">false</span><span class="sh3">)).restrict c) ≠</span></span>
+<span class="line"><span class="sh3">      slotBit hk (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">        ((I.gateEmb hk (I.endV f </span><span class="sh4">true</span><span class="sh3">)).restrict c) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hA : ((I.gateEmb hk (I.endV f </span><span class="sh4">false</span><span class="sh3">)).restrict c)</span></span>
+<span class="line"><span class="sh3">        (slot hk (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">) </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">      = ((I.gateEmb hk (I.endV f </span><span class="sh4">false</span><span class="sh3">)).restrict c)</span></span>
+<span class="line"><span class="sh3">        (slot hk (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">) </span><span class="sh4">true</span><span class="sh3">) ↔</span></span>
+<span class="line"><span class="sh3">      ConnectorEq hk I c f ⟨</span><span class="sh4">0</span><span class="sh3">, </span><span class="sh1">by</span><span class="sh3"> omega⟩ := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [restrict_gateEmb_slot, restrict_gateEmb_slot, connectorEq_iff, I.connector_zero,</span></span>
+<span class="line"><span class="sh3">      I.connector_zero]</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hB : ((I.gateEmb hk (I.endV f </span><span class="sh4">true</span><span class="sh3">)).restrict c)</span></span>
+<span class="line"><span class="sh3">        (slot hk (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">      = ((I.gateEmb hk (I.endV f </span><span class="sh4">true</span><span class="sh3">)).restrict c)</span></span>
+<span class="line"><span class="sh3">        (slot hk (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) </span><span class="sh4">true</span><span class="sh3">) ↔</span></span>
+<span class="line"><span class="sh3">      ConnectorEq hk I c f ⟨I.wireLength f, </span><span class="sh1">by</span><span class="sh3"> omega⟩ := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [restrict_gateEmb_slot, restrict_gateEmb_slot, connectorEq_iff, I.connector_last,</span></span>
+<span class="line"><span class="sh3">      I.connector_last]</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hchain := connectorEq_iff_even hk I c hc f (I.wireLength f) le_rfl</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hEven : Even (I.wireLength f) ↔</span></span>
+<span class="line"><span class="sh3">      pBit (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">        ≠ pBit (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">    show</span><span class="sh3"> Even (</span><span class="sh1">if</span><span class="sh3"> pBit (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">        = pBit (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) </span><span class="sh1">then</span><span class="sh4"> 3</span><span class="sh1"> else</span><span class="sh4"> 2</span><span class="sh3">) ↔ _</span></span>
+<span class="line"><span class="sh3">    split_ifs </span><span class="sh1">with</span><span class="sh3"> h</span></span>
+<span class="line"><span class="sh3">    · exact ⟨</span><span class="sh1">fun</span><span class="sh3"> he => absurd he (</span><span class="sh1">by</span><span class="sh3"> decide), </span><span class="sh1">fun</span><span class="sh3"> hne => absurd h hne⟩</span></span>
+<span class="line"><span class="sh3">    · exact ⟨</span><span class="sh1">fun</span><span class="sh3"> _ => h, </span><span class="sh1">fun</span><span class="sh3"> _ => </span><span class="sh1">by</span><span class="sh3"> decide⟩</span></span>
+<span class="line"><span class="sh3">  intro hcon</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hut := slotBit_eq_true_iff hk (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">    ((I.gateEmb hk (I.endV f </span><span class="sh4">false</span><span class="sh3">)).restrict c)</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hvt := slotBit_eq_true_iff hk (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">    ((I.gateEmb hk (I.endV f </span><span class="sh4">true</span><span class="sh3">)).restrict c)</span></span>
+<span class="line"><span class="sh3">  rw [hcon] at hut</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> main1 : (ConnectorEq hk I c f ⟨</span><span class="sh4">0</span><span class="sh3">, </span><span class="sh1">by</span><span class="sh3"> omega⟩ ↔</span></span>
+<span class="line"><span class="sh3">      pBit (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">) = </span><span class="sh4">false</span><span class="sh3">) ↔</span></span>
+<span class="line"><span class="sh3">      (ConnectorEq hk I c f ⟨I.wireLength f, </span><span class="sh1">by</span><span class="sh3"> omega⟩ ↔</span></span>
+<span class="line"><span class="sh3">      pBit (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) = </span><span class="sh4">false</span><span class="sh3">) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    rw [← hA, ← hB]; exact hut.symm.trans hvt</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> main2 : (ConnectorEq hk I c f ⟨I.wireLength f, </span><span class="sh1">by</span><span class="sh3"> omega⟩ ↔ ConnectorEq hk I c f ⟨</span><span class="sh4">0</span><span class="sh3">, </span><span class="sh1">by</span><span class="sh3"> omega⟩)</span></span>
+<span class="line"><span class="sh3">      ↔ pBit (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">        ≠ pBit (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) := hchain.trans hEven</span></span>
+<span class="line"><span class="sh3">  clear hA hB hchain hEven hut hvt hcon</span></span>
+<span class="line"><span class="sh3">  generalize pBit (I.X.vertexType (I.endV f </span><span class="sh4">false</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">false</span><span class="sh3">) = pu at main1 main2</span></span>
+<span class="line"><span class="sh3">  generalize pBit (I.X.vertexType (I.endV f </span><span class="sh4">true</span><span class="sh3">)) (I.endSlot f </span><span class="sh4">true</span><span class="sh3">) = pv at main1 main2</span></span>
+<span class="line"><span class="sh3">  revert main1 main2</span></span>
+<span class="line"><span class="sh3">  cases pu &#x3C;;> cases pv &#x3C;;> tauto</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/Projection.lean#L214-L262">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m70">Passage 70</a>, page 24 (paper.tex, lines 1783–1793)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

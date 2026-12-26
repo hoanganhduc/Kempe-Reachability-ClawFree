@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Protected.Source.Tait.q_core · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Protected.Source.Tait.q_core</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Protected.Source.QCore</code></p>
+<p>Proves Lemma 2.10 (<code>lem:q-core</code>) of the paper. The argument uses only the legality at the four AND
+vertices and the opposite bits at the two ends of every internal edge.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/--</span></span>
+<span class="line"><span class="sh5">Proves Lemma 2.10 (`lem:q-core`) of the paper. The argument uses only the legality at the four AND</span></span>
+<span class="line"><span class="sh5">vertices and the opposite bits at the two ends of every internal edge.</span></span>
+<span class="line"><span class="sh5">-/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> q_core</span><span class="sh3"> (o : QVertex → State)</span></span>
+<span class="line"><span class="sh3">    (ho : ∀ w j w', qNbr w j = some w' → o w' j = !o w j)</span></span>
+<span class="line"><span class="sh3">    (h : ∀ w, IsLegalState .and (o w)) : o .L </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∧ o .R </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hq : ∀ w, o w </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∨ (o w </span><span class="sh4">1</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∧ o w </span><span class="sh4">2</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3">) := h</span></span>
+<span class="line"><span class="sh3">  constructor</span></span>
+<span class="line"><span class="sh3">  · by_contra h0</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> h12 : o .L </span><span class="sh4">1</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∧ o .L </span><span class="sh4">2</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span><span class="sh3"> simpa [h0] </span><span class="sh1">using</span><span class="sh3"> hq .L</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hT0 : o .T </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hT := hq .T</span></span>
+<span class="line"><span class="sh3">      rw [ho .L </span><span class="sh4">1</span><span class="sh3"> .T rfl, h12.</span><span class="sh4">1</span><span class="sh3">] at hT</span></span>
+<span class="line"><span class="sh3">      simpa </span><span class="sh1">using</span><span class="sh3"> hT</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hB0 : o .B </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hB := hq .B</span></span>
+<span class="line"><span class="sh3">      rw [ho .L </span><span class="sh4">2</span><span class="sh3"> .B rfl, h12.</span><span class="sh4">2</span><span class="sh3">] at hB</span></span>
+<span class="line"><span class="sh3">      simpa </span><span class="sh1">using</span><span class="sh3"> hB</span></span>
+<span class="line"><span class="sh3">    rw [ho .T </span><span class="sh4">0</span><span class="sh3"> .B rfl, hT0] at hB0</span></span>
+<span class="line"><span class="sh3">    exact Bool.false_ne_true hB0</span></span>
+<span class="line"><span class="sh3">  · by_contra h0</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> h12 : o .R </span><span class="sh4">1</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> ∧ o .R </span><span class="sh4">2</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span><span class="sh3"> simpa [h0] </span><span class="sh1">using</span><span class="sh3"> hq .R</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hT0 : o .T </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hT := hq .T</span></span>
+<span class="line"><span class="sh3">      rw [ho .R </span><span class="sh4">2</span><span class="sh3"> .T rfl, h12.</span><span class="sh4">2</span><span class="sh3">] at hT</span></span>
+<span class="line"><span class="sh3">      simpa </span><span class="sh1">using</span><span class="sh3"> hT</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hB0 : o .B </span><span class="sh4">0</span><span class="sh3"> = </span><span class="sh4">true</span><span class="sh3"> := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">      have</span><span class="sh3"> hB := hq .B</span></span>
+<span class="line"><span class="sh3">      rw [ho .R </span><span class="sh4">1</span><span class="sh3"> .B rfl, h12.</span><span class="sh4">1</span><span class="sh3">] at hB</span></span>
+<span class="line"><span class="sh3">      simpa </span><span class="sh1">using</span><span class="sh3"> hB</span></span>
+<span class="line"><span class="sh3">    rw [ho .T </span><span class="sh4">0</span><span class="sh3"> .B rfl, hT0] at hB0</span></span>
+<span class="line"><span class="sh3">    exact Bool.false_ne_true hB0</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Protected/Source/QCore.lean#L29-L61">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m46">Passage 46</a>, page 14 (paper.tex, lines 1126–1130)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

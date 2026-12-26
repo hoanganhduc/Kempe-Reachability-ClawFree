@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Definition 2.1 (Kempe Reachability) · Kempe Reachability with k ≥ 3 Colors Is PSPACE-Complete on Claw-Free Graphs</title>
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../../index.html">Home</a><a href="../../../visual/index.html" aria-current="page">Visual</a><a href="../../../lean/index.html">Lean</a><a href="../../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="badges"><span class="badge">Definition</span> <span class="badge lean">Lean</span></p>
+<h1>Definition 2.1 <span class="result-title">(<span class="nodecor"><span class="smallcaps">Kempe Reachability</span></span>)</span></h1>
+<p class="facts">Section 2, Preliminaries · page 7</p>
+<div class="statement"><p>For a fixed <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\geq 1</annotation></semantics></math></span>,</span> an instance of <span class="nodecor"><span class="smallcaps">Kempe Reachability</span></span> is a triple <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>G</mi><mo separator="true">,</mo><msub><mi>α</mi><mi>G</mi></msub><mo separator="true">,</mo><msub><mi>β</mi><mi>G</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(G,\alpha_G,\beta_G)</annotation></semantics></math></span> where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span> is a graph and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>G</mi></msub><mo separator="true">,</mo><msub><mi>β</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_G,\beta_G</annotation></semantics></math></span> are proper <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>-colorings</span> of <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span>.</span> It is a <em>yes-instance</em> if <span class="nobreak"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>G</mi></msub><msub><mo>∼</mo><mi>G</mi></msub><msub><mi>β</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_G\sim_G\beta_G</annotation></semantics></math></span>.</span></p>
+</div>
+<p class="actions"><a href="../../../lean/index.html#m10">As printed, with its Lean card</a> · <a href="../../../paper.pdf#page=7">PDF page 7</a></p>
+<details class="tex-source"><summary>TeX source of the statement</summary><p class="facts">paper/paper.tex, lines 649–652 at commit <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/paper/paper.tex#L649-L652">2c110711da01</a>. sha256 of these lines: <code>2371ceccce9d7b35a80f1631e84f176a591019c171abd83ff9641a69cae1c66b</code></p><pre><code>\begin{definition}[\KR{}]\label{def:problem}
+For a fixed $k\geq 1$, an instance of \KR{} is a triple $(G,\alpha_G,\beta_G)$ where $G$ is a graph and $\alpha_G,\beta_G$ are proper $k$-colorings of $G$.
+It is a \emph{yes-instance} if $\alpha_G\sim_G\beta_G$.
+\end{definition}</code></pre></details>
+<h2>Lean</h2>
+<p class="note">Lean declarations marked in this statement.</p><ul class="lean-cards"><li class="lean-card"><a class="card-name" href="../../../lean/decl/KempeComplexity.KempeReachability.html">KempeComplexity.KempeReachability</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul></li><li class="lean-card"><a class="card-name" href="../../../lean/decl/KempeComplexity.VertexInstance.html">KempeComplexity.VertexInstance</a><ul class="card-checks"><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul></li></ul>
+<h2>Proof</h2>
+<p class="note">No proof environment follows this statement in the paper.</p>
+<h2>References</h2>
+<p class="note">The statement and proof contain no <code>\ref</code> command.</p>
+</main>
+<footer><p>The <a href="../../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>

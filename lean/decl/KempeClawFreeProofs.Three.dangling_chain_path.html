@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>KempeClawFreeProofs.Three.dangling_chain_path · Lean companion</title>
+<link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/code.css">
+</head>
+<body>
+<nav class="site-nav" aria-label="Site"><a href="../../index.html">Home</a><a href="../../visual/index.html">Visual</a><a href="../../lean/index.html" aria-current="page">Lean</a><a href="../../about.html">About</a><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">Source</a></nav>
+<main>
+<p class="kind">Lean theorem</p><h1><code>KempeClawFreeProofs.Three.dangling_chain_path</code></h1>
+<p class="facts">Module <code>KempeClawFreeProofs.Three.W3TopologyExports</code></p>
+<p>If the two colors of a chain do not include all four connector colors and the chain contains a
+dangling edge, then it is a path from this edge to a second dangling edge, given by <code>DanglingPair</code>,
+and it contains no other dangling edge.</p>
+<pre class="shiki github-light sh0" tabindex="0"><code><span class="line"><span class="sh5">/-- If the two colors of a chain do not include all four connector colors and the chain contains a</span></span>
+<span class="line"><span class="sh5">dangling edge, then it is a path from this edge to a second dangling edge, given by `DanglingPair`,</span></span>
+<span class="line"><span class="sh5">and it contains no other dangling edge. -/</span></span>
+<span class="line"><span class="sh1">theorem</span><span class="sh2"> dangling_chain_path</span><span class="sh3"> (col : (negator </span><span class="sh4">3</span><span class="sh3">).Edge → Fin </span><span class="sh4">3</span><span class="sh3">)</span></span>
+<span class="line"><span class="sh3">    (hcol : (negator </span><span class="sh4">3</span><span class="sh3">).IsColouring </span><span class="sh4">3</span><span class="sh3"> col) (x y : Fin </span><span class="sh4">3</span><span class="sh3">) (hxy : x ≠ y)</span></span>
+<span class="line"><span class="sh3">    (hnot : ¬ ((col (edge .a) = x ∨ col (edge .a) = y) ∧</span></span>
+<span class="line"><span class="sh3">      (col (edge .b) = x ∨ col (edge .b) = y) ∧</span></span>
+<span class="line"><span class="sh3">      (col (edge .c) = x ∨ col (edge .c) = y) ∧</span></span>
+<span class="line"><span class="sh3">      (col (edge .d) = x ∨ col (edge .d) = y)))</span></span>
+<span class="line"><span class="sh3">    (S : Set (negator </span><span class="sh4">3</span><span class="sh3">).Edge) (hS : IsChain col x y S)</span></span>
+<span class="line"><span class="sh3">    (s₀ : Cls) (hs : DanglingClass s₀) (hsS : edge s₀ ∈ S) :</span></span>
+<span class="line"><span class="sh3">    ∃ t₀ : Cls, DanglingPair (col (edge .a)) (col (edge .b))</span></span>
+<span class="line"><span class="sh3">        (col (edge .c)) (col (edge .d)) x y s₀ t₀ ∧</span></span>
+<span class="line"><span class="sh3">      HasPhysicalPath col x y S s₀ t₀ ∧</span></span>
+<span class="line"><span class="sh3">      (∀ u₀, DanglingClass u₀ → (edge u₀ ∈ S ↔ u₀ = s₀ ∨ u₀ = t₀)) := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hsc := IsChainOf.colour hS hsS</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hsd := (danglingClass_iff s₀).</span><span class="sh4">1</span><span class="sh3"> hs</span></span>
+<span class="line"><span class="sh1">  let</span><span class="sh3"> st : MultipolePaths.Terminal col x y := ⟨⟨edge s₀, hsc⟩, hsd⟩</span></span>
+<span class="line"><span class="sh3">  obtain ⟨tt, p, hne, hp, hsupp, hends⟩ :=</span></span>
+<span class="line"><span class="sh3">    MultipolePaths.chain_spanning_path col x y (Negator.isOfDegree le_rfl) hcol hxy hS st hsS</span></span>
+<span class="line"><span class="sh3">  obtain ⟨t₀, ht⟩ := exists_eq_edge tt.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> htS : edge t₀ ∈ S := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> hmem := (hsupp (MultipolePaths.terminal col x y tt)).</span><span class="sh4">1</span><span class="sh3"> p.end_mem_support</span></span>
+<span class="line"><span class="sh3">    change tt.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3"> ∈ S at hmem</span></span>
+<span class="line"><span class="sh3">    rwa [ht] at hmem</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> htd : (negator </span><span class="sh4">3</span><span class="sh3">).IsDangling (edge t₀) := ht ▸ tt.</span><span class="sh4">2</span></span>
+<span class="line"><span class="sh1">  have</span><span class="sh3"> hst : s₀ ≠ t₀ := </span><span class="sh1">by</span></span>
+<span class="line"><span class="sh3">    intro h</span></span>
+<span class="line"><span class="sh3">    apply hne</span></span>
+<span class="line"><span class="sh3">    exact Subtype.ext (Subtype.ext ((congrArg edge h).trans ht.symm))</span></span>
+<span class="line"><span class="sh3">  refine ⟨t₀, (dangling_chain_classification col hcol x y hxy hnot S hS s₀ t₀ hs</span></span>
+<span class="line"><span class="sh3">    ((danglingClass_iff t₀).</span><span class="sh4">2</span><span class="sh3"> htd) hst hsS).</span><span class="sh4">1</span><span class="sh3"> htS,</span></span>
+<span class="line"><span class="sh3">    hasPhysicalPath_of_chain hcol hxy hS s₀ t₀ hsS htS hst hsd htd, ?_⟩</span></span>
+<span class="line"><span class="sh3">  intro u₀ hu</span></span>
+<span class="line"><span class="sh3">  constructor</span></span>
+<span class="line"><span class="sh3">  · intro huS</span></span>
+<span class="line"><span class="sh1">    have</span><span class="sh3"> h := (hends (edge u₀) huS).</span><span class="sh4">1</span><span class="sh3"> ((danglingClass_iff u₀).</span><span class="sh4">1</span><span class="sh3"> hu)</span></span>
+<span class="line"><span class="sh3">    change edge u₀ = edge s₀ ∨ edge u₀ = tt.</span><span class="sh4">1</span><span class="sh3">.</span><span class="sh4">1</span><span class="sh3"> at h</span></span>
+<span class="line"><span class="sh3">    rw [ht] at h</span></span>
+<span class="line"><span class="sh3">    rcases h </span><span class="sh1">with</span><span class="sh3"> h | h</span></span>
+<span class="line"><span class="sh3">    · exact Or.inl (edge_injective h)</span></span>
+<span class="line"><span class="sh3">    · exact Or.inr (edge_injective h)</span></span>
+<span class="line"><span class="sh3">  · rintro (rfl | rfl)</span></span>
+<span class="line"><span class="sh3">    · exact hsS</span></span>
+<span class="line"><span class="sh3">    · exact htS</span></span></code></pre>
+<p><a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/blob/2c110711da0139ecfb65923fef7b0f12dd2c2d7c/KempeClawFreeProofs/Three/W3TopologyExports.lean#L53-L97">This declaration on GitHub at 2c110711da01</a></p>
+<h2>Checks</h2><ul><li>Lake check: passed</li><li>Module inventory: passed</li><li>Source scan: passed</li><li>Correspondence: passed</li><li>Axiom audit: passed</li><li>Axioms: propext, Classical.choice, Quot.sound</li><li>Verify run 51932629472, commit 2c110711da01</li><li>A machine check does not show that a Lean statement says what the paper says.</li></ul>
+<h2>Marked in the paper</h2>
+<ul><li><a href="../index.html#m89">Passage 89</a>, page 26 (paper.tex, lines 1944–1964)</li></ul>
+</main>
+<footer><p>The <a href="../../lean/index.html">Lean view</a> is inspired by the paper view of the <a href="https://laxarchive.org">Lax archive</a>. The <a href="../../visual/index.html">visual view</a> follows the visual-paper method of <a href="https://github.com/amelieloher/math-paper-skills">math-paper-skills</a> (CC BY 4.0). Pages are drawn with <a href="https://mozilla.github.io/pdf.js/">pdf.js</a> (Apache-2.0), Lean code is coloured with <a href="https://shiki.style">Shiki</a> (MIT), formulas are written by <a href="https://katex.org">KaTeX</a> (MIT) and the map of the results is drawn with <a href="https://graphviz.org">Graphviz</a> (Eclipse Public License).</p><p>Source: <a href="https://github.com/hoanganhduc/Kempe-Reachability-ClawFree/tree/2c110711da0139ecfb65923fef7b0f12dd2c2d7c">https://github.com/hoanganhduc/Kempe-Reachability-ClawFree at 2c110711da01</a>. Built 2026-12-26 10:53 UTC. <a href="../../about.html">About and licences</a>.</p></footer>
+</body>
+</html>
