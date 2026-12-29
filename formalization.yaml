@@ -17,7 +17,7 @@ sources:
     authors: ["Duc A. Hoang"]
     id: "arXiv:2610.31263"
     type: "article"
-    location: "paper/paper.tex, version 2 of the paper, and paper/paper.pdf, compiled from it"
+    location: "paper/paper.tex, version 2 on arXiv, and paper/paper.pdf, compiled from it"
     relationship: "formalizes"
     license: "CC-BY-SA-4.0"
 
